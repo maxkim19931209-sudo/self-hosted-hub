@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="data:,">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Self-Hosted Hub">
 <title>Self-Hosted & Utility Tools Hub — Lightweight picks for low-power home servers</title>
 <meta name="description" content="Lightweight self-hosted tools for low-memory NAS (N100, 4–8 GB): Vaultwarden, Backrest, Scrutiny, Docker Compose packs & Tailscale guides with measured footprints.">
 <meta name="robots" content="index, follow">
@@ -812,5 +818,6 @@ html[lang="de"] .btn,html[lang="de"] .filter-btn{hyphens:auto}
   });
 })();
 </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
