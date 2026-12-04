@@ -130,11 +130,13 @@ section{padding:64px 0}
 .kicker{font-family:var(--pixel);font-size:10px;line-height:1.8;letter-spacing:.02em;text-transform:uppercase;color:var(--accent-text);margin-bottom:10px}
 
 /* FILTERS */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
-.filter-btn{appearance:none;border:2px solid var(--ink);background:var(--panel);color:var(--muted2);padding:8px 14px;border-radius:0;box-shadow:3px 3px 0 var(--ink);font-family:var(--term);font-size:19px;cursor:pointer;min-height:44px;white-space:normal;line-height:1.2;text-align:center;height:auto;transition:transform .15s ease,box-shadow .15s ease,background .15s ease,color .15s ease}
-.filter-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
-.filter-btn[aria-pressed="true"]{background:var(--accent);color:#221806;border-color:var(--ink);box-shadow:1px 1px 0 var(--ink);transform:translate(2px,2px)}
-.filter-btn .fb-count{font-family:var(--mono);font-size:12px;opacity:.7;margin-left:4px}
+.seg{display:flex;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:var(--panel);margin:0 0 22px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.seg::-webkit-scrollbar{display:none}
+.seg .filter-btn{flex:1 0 auto;appearance:none;border:0;border-right:2px solid var(--ink);background:transparent;color:var(--muted2);font-family:var(--term);font-size:19px;line-height:1.2;padding:10px 14px;cursor:pointer;white-space:nowrap;min-height:46px;text-align:center;transition:background .15s ease,color .15s ease}
+.seg .filter-btn:last-child{border-right:0}
+.seg .filter-btn:hover{background:var(--bg2)}
+.seg .filter-btn[aria-pressed="true"]{background:var(--accent);color:#221806}
+.seg .filter-btn .fb-count{font-family:var(--mono);font-size:12px;opacity:.7;margin-left:5px}
 .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
 @media(max-width:900px){.cat-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.cat-grid{grid-template-columns:1fr}}
@@ -293,13 +295,6 @@ html[lang="de"] .btn,html[lang="de"] .filter-btn{hyphens:auto}
           <p data-i18n="c_desc">Filter the list below, or jump straight to a group. If a tool doesn’t fit one of these jobs cleanly, it doesn’t make the hub.</p>
         </div>
       </div>
-      <div class="filters" role="group" aria-label="Filter picks">
-        <button class="filter-btn" data-filter="all" aria-pressed="true"><span data-i18n="f_all">All picks</span><span class="fb-count">12</span></button>
-        <button class="filter-btn" data-filter="backup" aria-pressed="false"><span data-i18n="f_backup">Self-Hosted &amp; Backup</span><span class="fb-count">3</span></button>
-        <button class="filter-btn" data-filter="media" aria-pressed="false"><span data-i18n="f_media">File &amp; Media</span><span class="fb-count">3</span></button>
-        <button class="filter-btn" data-filter="productivity" aria-pressed="false"><span data-i18n="f_prod">Productivity &amp; Desktop</span><span class="fb-count">3</span></button>
-        <button class="filter-btn" data-filter="guides" aria-pressed="false"><span data-i18n="f_guides">Guides &amp; Checklists</span><span class="fb-count">3</span></button>
-      </div>
       <div class="cat-grid">
         <button class="cat-card" data-filter="backup"><h3 data-i18n="f_backup">Self-Hosted &amp; Backup</h3><p data-i18n="cc_backup_d">Passwords, backups, and drive health — the services you’d notice first if they stopped.</p><span class="count" data-i18n="cc_count">3 picks →</span></button>
         <button class="cat-card" data-filter="media"><h3 data-i18n="cc_media_t">File &amp; Media Utilities</h3><p data-i18n="cc_media_d">Browse and play what you already own, with thumbnails and libraries that stay fast on small boxes.</p><span class="count" data-i18n="cc_count">3 picks →</span></button>
@@ -318,6 +313,14 @@ html[lang="de"] .btn,html[lang="de"] .filter-btn{hyphens:auto}
           <h2 data-i18n="p_title">The current 12</h2>
           <p data-i18n="p_desc">Same format on every card: what it does, where it fits, why it made the cut, its footprint, and the one pitfall to know before you deploy.</p>
         </div>
+      </div>
+
+      <div class="seg" role="group" aria-label="Filter picks">
+        <button class="filter-btn" data-filter="all" aria-pressed="true"><span data-i18n="f_all">All picks</span><span class="fb-count">12</span></button>
+        <button class="filter-btn" data-filter="backup" aria-pressed="false"><span data-i18n="f_backup">Self-Hosted &amp; Backup</span><span class="fb-count">3</span></button>
+        <button class="filter-btn" data-filter="media" aria-pressed="false"><span data-i18n="f_media">File &amp; Media</span><span class="fb-count">3</span></button>
+        <button class="filter-btn" data-filter="productivity" aria-pressed="false"><span data-i18n="f_prod">Productivity &amp; Desktop</span><span class="fb-count">3</span></button>
+        <button class="filter-btn" data-filter="guides" aria-pressed="false"><span data-i18n="f_guides">Guides &amp; Checklists</span><span class="fb-count">3</span></button>
       </div>
 
       <div class="cards" id="cards">
@@ -810,7 +813,7 @@ html[lang="de"] .btn,html[lang="de"] .filter-btn{hyphens:auto}
     document.documentElement.setAttribute("lang", lang);
     var sel = document.getElementById("langSelect");
     if(sel){ sel.value = lang; sel.setAttribute("aria-label", tr("aria_lang") || "Language"); }
-    var fl = document.querySelector(".filters");
+    var fl = document.querySelector(".seg");
     if(fl) fl.setAttribute("aria-label", tr("aria_filter") || "Filter picks");
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function(el){
       var v = tr(el.getAttribute("data-i18n"));
