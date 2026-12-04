@@ -20,7 +20,9 @@
 <meta property="og:title" content="Self-Hosted & Utility Tools Hub — Lightweight picks for low-power home servers">
 <meta property="og:description" content="Lightweight self-hosted tools for low-memory NAS (N100, 4–8 GB): Vaultwarden, Backrest, Scrutiny, Docker Compose packs & Tailscale guides with measured footprints.">
 <meta property="og:url" content="https://maxkim19931209-sudo.github.io/self-hosted-hub/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://maxkim19931209-sudo.github.io/self-hosted-hub/hero-pixel.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://maxkim19931209-sudo.github.io/self-hosted-hub/hero-pixel.png">
 <meta name="twitter:title" content="Self-Hosted & Utility Tools Hub — Lightweight picks for low-power home servers">
 <meta name="twitter:description" content="Lightweight self-hosted tools for low-memory NAS (N100, 4–8 GB): Vaultwarden, Backrest, Scrutiny, Docker Compose packs & Tailscale guides with measured footprints.">
 <meta name="google-site-verification" content="P8AzHLAei4M-mfmiBuHKu_V7LDkOIxtnGwUyQNbFeI0" />
@@ -72,7 +74,7 @@ button,[role="button"]{min-height:44px}
 @media(max-width:480px){.lang-select{max-width:118px;font-size:13px;padding-left:9px}}
 @media(max-width:480px){
   .nav-inner{gap:8px;padding:10px 0;flex-wrap:nowrap}
-  .logo{font-size:13.5px;gap:8px;white-space:nowrap;min-width:0}
+  .logo{font-size:10px;gap:8px;white-space:nowrap;min-width:0}
   .logo span{white-space:nowrap}
   .logo span small{display:none}
   .logo-mark{width:28px;height:28px;border-radius:7px}
@@ -86,11 +88,21 @@ button,[role="button"]{min-height:44px}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:36px}}
 .hero-art{position:relative;max-width:520px;justify-self:end;width:100%}
 @media(max-width:900px){.hero-art{justify-self:center}}
-.hero-art img{width:100%;height:auto;display:block;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);background:#f7f2e7}
-.px-chip{position:absolute;font-family:var(--pixel);font-size:9px;line-height:1.6;padding:7px 9px;background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
-.px-chip-1{top:14px;left:-10px;background:var(--accent-dim)}
-.px-chip-2{bottom:52px;right:-8px;background:var(--accent);color:#221806}
-.px-chip-3{bottom:-12px;left:22px}
+.carousel{position:relative;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);background:#f7f2e7}
+.carousel-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.carousel-track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;margin:0;position:relative}
+.slide img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block}
+.slide figcaption{position:absolute;left:0;right:0;bottom:0;background:rgba(250,246,241,.95);border-top:3px solid var(--ink);padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.slide figcaption strong{font-family:var(--term);font-weight:400;font-size:26px;line-height:1.1;color:var(--text)}
+.slide figcaption span{font-size:13.5px;color:var(--muted2);line-height:1.45}
+.car-btn{position:absolute;top:40%;width:38px;height:38px;min-height:0;border:2px solid var(--ink);background:#fff;color:var(--ink);font-family:var(--pixel);font-size:11px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;z-index:2;display:grid;place-items:center;padding:0}
+.car-btn:hover{background:var(--accent-dim)}
+.car-prev{left:10px}
+.car-next{right:10px}
+.carousel-dots{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.carousel-dots button{width:12px;height:12px;min-height:0;padding:0;border:2px solid var(--ink);background:#fff;cursor:pointer;border-radius:0}
+.carousel-dots button[aria-current="true"]{background:var(--accent)}
 .hero-badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--term);font-size:17px;color:var(--accent-text);background:var(--accent-dim);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:5px 11px;border-radius:0;line-height:1.3}
 .hero h1{font-family:var(--term);font-weight:400;font-size:clamp(52px,7vw,92px);line-height:.95;letter-spacing:.01em;margin:22px 0 16px}
 .hero h1 em{font-style:normal;color:var(--accent)}
@@ -105,7 +117,7 @@ button,[role="button"]{min-height:44px}
 .btn-primary:hover{background:#c99a3f}
 .btn-secondary{background:#fff;color:var(--text)}
 .btn-secondary:hover{color:var(--accent-text)}
-.hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
 .hero-meta strong{color:var(--text);font-family:var(--mono);font-weight:600}
 .hero-note{margin-top:18px;font-size:13px;color:var(--muted);background:var(--panel);border:2px solid var(--ink);border-radius:0;padding:12px 14px;max-width:760px;box-shadow:4px 4px 0 var(--ink)}
 .hero-note b{color:var(--muted2)}
@@ -129,13 +141,13 @@ section{padding:64px 0}
 .cat-card{background:var(--panel);border:2px solid var(--ink);border-radius:0;padding:20px;text-align:left;cursor:pointer;color:var(--text);font-family:var(--font);width:100%;height:auto;overflow-wrap:break-word;box-shadow:5px 5px 0 var(--ink);transition:transform .15s ease,box-shadow .15s ease}
 .cat-card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
 .cat-card h3{margin:0 0 6px;font-size:16px;line-height:1.35}
-.cat-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+.cat-card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
 .cat-card .count{font-family:var(--mono);font-size:12px;color:var(--accent-text);margin-top:12px;display:block}
 @media(max-width:620px){
   .cat-grid{grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
   .cat-card{padding:12px;border-radius:10px}
   .cat-card h3{font-size:14px;margin-bottom:4px}
-  .cat-card p{font-size:12.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cat-card p{font-size:13.5px;line-height:1.55}
   .cat-card .count{margin-top:8px;font-size:11px}
 }
 
@@ -148,19 +160,19 @@ section{padding:64px 0}
 .card[hidden]{display:none}
 .card-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .card h3{margin:0;font-family:var(--term);font-weight:400;font-size:25px;letter-spacing:.01em;line-height:1.15;overflow-wrap:break-word}
-.card .cat-label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;margin-top:3px}
-.one-liner{color:var(--muted2);font-size:15px;margin:8px 0 14px;line-height:1.55}
-.footprint{display:flex;gap:8px;align-items:flex-start;background:var(--bg2);border:2px solid var(--line2);border-radius:0;padding:9px 11px;font-size:13px;line-height:1.5;margin-bottom:14px}
+.card .cat-label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;margin-top:3px}
+.one-liner{color:var(--muted2);font-size:16px;margin:8px 0 14px;line-height:1.6}
+.footprint{display:flex;gap:8px;align-items:flex-start;background:var(--bg2);border:2px solid var(--line2);border-radius:0;padding:9px 11px;font-size:13.5px;line-height:1.55;margin-bottom:14px}
 .footprint b{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text);white-space:nowrap;padding-top:1px}
 .footprint span{color:var(--muted2)}
-.dl{margin:0;display:grid;gap:10px;font-size:14px}
-.dl div{display:grid;grid-template-columns:74px 1fr;gap:10px}
-.dl dt{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:2px}
-.dl dd{margin:0;color:var(--muted2);line-height:1.55}
-.watch{margin-top:14px;background:var(--amber-bg);border:2px solid #ecd9ae;border-radius:0;padding:10px 12px;font-size:13.5px;line-height:1.55;color:#7c5a10}
+.dl{margin:0;display:grid;gap:11px;font-size:15px}
+.dl div{display:grid;grid-template-columns:78px 1fr;gap:10px}
+.dl dt{font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text);padding-top:2px}
+.dl dd{margin:0;color:var(--muted2);line-height:1.6}
+.watch{margin-top:14px;background:var(--amber-bg);border:2px solid #ecd9ae;border-radius:0;padding:10px 12px;font-size:14px;line-height:1.6;color:#7c5a10}
 .watch b{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:2px;color:var(--amber)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-.tag{font-family:var(--mono);font-size:11.5px;padding:4px 8px;border-radius:0;border:1px solid var(--line2);color:var(--muted2);background:var(--bg2)}
+.tag{font-family:var(--mono);font-size:12px;padding:4px 8px;border-radius:0;border:1px solid var(--line2);color:var(--muted2);background:var(--bg2)}
 .result-line{font-size:13px;color:var(--muted);margin:14px 0 0;font-family:var(--mono)}
 
 /* PACKS */
@@ -170,14 +182,14 @@ section{padding:64px 0}
 .pack{background:var(--panel);border:2px solid var(--ink);border-radius:0;padding:26px;display:flex;flex-direction:column;overflow-wrap:break-word;box-shadow:6px 6px 0 var(--ink);transition:transform .15s ease,box-shadow .15s ease}
 .pack:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--ink)}
 .pack h3{margin:0 0 8px;font-family:var(--term);font-weight:400;font-size:24px;line-height:1.2;overflow-wrap:break-word}
-.pack p{color:var(--muted);font-size:14.5px;margin:0 0 14px;line-height:1.55}
-.pack ul{margin:0 0 18px;padding-left:18px;color:var(--muted2);font-size:14px;line-height:1.6}
+.pack p{color:var(--muted);font-size:15px;margin:0 0 14px;line-height:1.6}
+.pack ul{margin:0 0 18px;padding-left:18px;color:var(--muted2);font-size:14.5px;line-height:1.65}
 .pack .btn{margin-top:auto;align-self:flex-start}
 @media(max-width:520px){.pack .btn{align-self:stretch}}
 .subscribe{margin-top:20px;background:var(--panel);border:2px solid var(--ink);border-radius:0;padding:26px;display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center;box-shadow:6px 6px 0 var(--ink)}
 @media(max-width:760px){.subscribe{grid-template-columns:1fr}}
 .subscribe h3{margin:0 0 6px;font-family:var(--term);font-weight:400;font-size:25px;line-height:1.2;overflow-wrap:break-word}
-.subscribe p{margin:0;color:var(--muted);font-size:14.5px}
+.subscribe p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
 .subscribe-actions{display:flex;flex-direction:column;gap:10px}
 .subscribe-actions .btn{width:100%}
 .subscribe-form{display:flex;flex-direction:column;gap:10px}
@@ -198,7 +210,7 @@ footer a:hover{text-decoration:underline}
 .footer-bottom{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--muted)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 ::selection{background:#f4e7c9;color:#2c2620}
-@media(max-width:640px){.hero{padding:48px 0 40px}section{padding:48px 0}.px-chip-1{left:6px}.px-chip-2{right:6px}}
+@media(max-width:640px){.hero{padding:48px 0 40px}section{padding:48px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 /* CJK locales: relax letter-tracking so Chinese & Japanese labels don't clip; German compounds may hyphenate */
 html[lang="zh"] body,html[lang="ja"] body{letter-spacing:0}
@@ -245,11 +257,20 @@ html[lang="de"] .btn,html[lang="de"] .filter-btn{hyphens:auto}
             <a class="btn btn-secondary" href="#packs" data-i18n="h_b2">View Setup Packs</a>
           </div>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <img src="hero-pixel.png" alt="" width="1040" height="1028">
-          <span class="px-chip px-chip-1">12 PICKS</span>
-          <span class="px-chip px-chip-2">N100 READY</span>
-          <span class="px-chip px-chip-3">4–8 GB RAM</span>
+        <div class="hero-art">
+          <div class="carousel">
+            <div class="carousel-track" id="carouselTrack">
+              <figure class="slide"><img src="slide-1.png" alt="" width="880" height="880"><figcaption><strong data-i18n="sl1_t">One NAS, nine services</strong><span data-i18n="sl1_d">The full pack, measured on N100-class hardware</span></figcaption></figure>
+              <figure class="slide"><img src="slide-2.png" alt="" width="880" height="880"><figcaption><strong data-i18n="sl2_t">Password vault</strong><span data-i18n="sl2_d">Vaultwarden at ~7 MB idle</span></figcaption></figure>
+              <figure class="slide"><img src="slide-3.png" alt="" width="880" height="880"><figcaption><strong data-i18n="sl3_t">Backup &amp; restore</strong><span data-i18n="sl3_d">Backrest snapshots plus a restore drill</span></figcaption></figure>
+              <figure class="slide"><img src="slide-4.png" alt="" width="880" height="880"><figcaption><strong data-i18n="sl4_t">Drive health</strong><span data-i18n="sl4_d">Scrutiny watches SMART so you don't have to</span></figcaption></figure>
+              <figure class="slide"><img src="slide-5.png" alt="" width="880" height="880"><figcaption><strong data-i18n="sl5_t">Files &amp; media</strong><span data-i18n="sl5_d">Browse videos by cover, not filename</span></figcaption></figure>
+              <figure class="slide"><img src="slide-6.png" alt="" width="880" height="880"><figcaption><strong data-i18n="sl6_t">Music &amp; books</strong><span data-i18n="sl6_d">Navidrome and Kavita for your own library</span></figcaption></figure>
+            </div>
+            <button class="car-btn car-prev" id="carPrev" type="button" aria-label="Previous slide">◀</button>
+            <button class="car-btn car-next" id="carNext" type="button" aria-label="Next slide">▶</button>
+          </div>
+          <div class="carousel-dots" id="carouselDots"></div>
         </div>
       </div>
       <div class="hero-meta">
@@ -573,6 +594,7 @@ html[lang="de"] .btn,html[lang="de"] .filter-btn{hyphens:auto}
       h_lead:"一份经过实测的精选清单，面向家庭服务器和日常实用工具，不是什么都收的大目录。每个条目都按空闲占用低、用途明确、附一条真实避坑点来筛选，让普通硬件也能多跑几个服务，不用天天盯着。",
       h_b1:"浏览精选 ↓", h_b2:"查看配置包",
       h_m1:"共 12 条精选", h_m2:"9 个工具 + 3 篇指南", h_m3:"轻量优先：CLI 能赢就不上容器", h_m4:"默认不推重型面板",
+      sl1_t:"一台 NAS，九个服务", sl1_d:"完整配置包，N100 级别硬件实测", sl2_t:"密码保险库", sl2_d:"Vaultwarden，空闲实测约 7 MB", sl3_t:"备份与恢复", sl3_d:"Backrest 快照 + 恢复演练", sl4_t:"硬盘健康", sl4_d:"Scrutiny 盯着 SMART 状态", sl5_t:"文件与媒体", sl5_d:"按封面而不是文件名浏览视频", sl6_t:"音乐与书库", sl6_d:"Navidrome + Kavita，自己的媒体库",
       h_note_b:"占用数字怎么看：", h_note:"标有“实测”的数字是在 N100 级别硬件上测得的空闲占用。没有诚实单一数字的场景，比如定时任务、刷新时的短时峰值，卡片会直接说明，不会编一个出来。",
       c_kick:"按用途浏览", c_title:"就四个分类，没有别的。", c_desc:"筛选下面的清单，或直接跳到某一组。一个工具如果不能干净地归进其中一个用途，就不会进这个站。",
       f_all:"全部精选", f_backup:"自托管与备份", f_media:"文件与媒体", f_prod:"效率与桌面", f_guides:"指南与清单",
@@ -612,6 +634,7 @@ html[lang="de"] .btn,html[lang="de"] .filter-btn{hyphens:auto}
       h_lead:"Una lista corta y probada para servidores domésticos y utilidades cotidianas, no un directorio de todo. Cada elección se escoge por su bajo consumo en reposo, una tarea clara y un inconveniente honesto, para que puedas ejecutar más cosas en hardware modesto sin estar pendiente de ello.",
       h_b1:"Ver la selección ↓", h_b2:"Ver paquetes de configuración",
       h_m1:"12 selecciones en total", h_m2:"9 herramientas + 3 guías", h_m3:"Ligero primero: CLI antes que contenedor cuando gana", h_m4:"Sin paneles pesados por defecto",
+      sl1_t:"Un NAS, nueve servicios", sl1_d:"El paquete completo, medido en hardware clase N100", sl2_t:"Bóveda de contraseñas", sl2_d:"Vaultwarden con ~7 MB en reposo", sl3_t:"Copia y restauración", sl3_d:"Instantáneas de Backrest y un simulacro de restauración", sl4_t:"Salud de los discos", sl4_d:"Scrutiny vigila SMART por ti", sl5_t:"Archivos y medios", sl5_d:"Explora vídeos por portada, no por nombre", sl6_t:"Música y libros", sl6_d:"Navidrome y Kavita para tu biblioteca",
       h_note_b:"Cómo leer el consumo:", h_note:"las cifras marcadas como «medidas» son mediciones en reposo en hardware de clase N100. Cuando ningún número único es honesto —una tarea programada, un pico al actualizar— la tarjeta lo dice claramente en lugar de inventar uno.",
       c_kick:"Explorar por tarea", c_title:"Cuatro categorías. Nada más.", c_desc:"Filtra la lista de abajo o salta directamente a un grupo. Si una herramienta no encaja limpiamente en una de estas tareas, no entra en el hub.",
       f_all:"Toda la selección", f_backup:"Autohospedaje y copias", f_media:"Archivos y multimedia", f_prod:"Productividad y escritorio", f_guides:"Guías y listas",
@@ -651,6 +674,7 @@ html[lang="de"] .btn,html[lang="de"] .filter-btn{hyphens:auto}
       h_lead:"Uma lista curta e testada para servidores domésticos e utilitários do dia a dia — não um diretório de tudo. Cada escolha é feita pelo baixo consumo em repouso, uma tarefa clara e um senão honesto, para você rodar mais coisas em hardware modesto sem ficar vigiando.",
       h_b1:"Ver a seleção ↓", h_b2:"Ver pacotes de configuração",
       h_m1:"12 escolhas no total", h_m2:"9 ferramentas + 3 guias", h_m3:"Leve primeiro — CLI vence contêiner quando dá", h_m4:"Sem painéis pesados por padrão",
+      sl1_t:"Um NAS, nove serviços", sl1_d:"O pacote completo, medido em hardware classe N100", sl2_t:"Cofre de senhas", sl2_d:"Vaultwarden com ~7 MB em repouso", sl3_t:"Backup e restauração", sl3_d:"Snapshots do Backrest e um teste de restauração", sl4_t:"Saúde dos discos", sl4_d:"O Scrutiny vigia o SMART por você", sl5_t:"Arquivos e mídia", sl5_d:"Navegue pelos vídeos pela capa, não pelo nome", sl6_t:"Música e livros", sl6_d:"Navidrome e Kavita para sua biblioteca",
       h_note_b:"Como ler os consumos:", h_note:"os valores marcados como “medidos” são medições em repouso em hardware da classe N100. Quando nenhum número único é honesto — uma tarefa agendada, um pico na atualização — o cartão diz isso claramente em vez de inventar um.",
       c_kick:"Navegar por tarefa", c_title:"Quatro categorias. Nada mais.", c_desc:"Filtre a lista abaixo ou vá direto a um grupo. Se uma ferramenta não se encaixa bem em uma dessas tarefas, ela não entra no hub.",
       f_all:"Todas as escolhas", f_backup:"Autohospedagem e backup", f_media:"Arquivos e mídia", f_prod:"Produtividade e desktop", f_guides:"Guias e listas",
@@ -690,6 +714,7 @@ html[lang="de"] .btn,html[lang="de"] .filter-btn{hyphens:auto}
       h_lead:"Eine kurze, getestete Liste für Heimserver und Alltags-Utilities — kein Verzeichnis von allem. Jede Auswahl punktet mit geringem Leerlaufverbrauch, einer klaren Aufgabe und einem ehrlichen Haken, damit auf bescheidener Hardware mehr läuft, ohne dass du sie ständig beaufsichtigen musst.",
       h_b1:"Auswahl ansehen ↓", h_b2:"Setup-Pakete ansehen",
       h_m1:"12 Einträge insgesamt", h_m2:"9 Tools + 3 Anleitungen", h_m3:"Leicht zuerst — CLI schlägt Container, wenn sie gewinnt", h_m4:"Standardmäßig keine schweren Panels",
+      sl1_t:"Ein NAS, neun Dienste", sl1_d:"Das komplette Paket, auf N100-Hardware gemessen", sl2_t:"Passwort-Tresor", sl2_d:"Vaultwarden mit ~7 MB im Leerlauf", sl3_t:"Backup & Wiederherstellung", sl3_d:"Backrest-Snapshots plus Wiederherstellungsübung", sl4_t:"Festplattengesundheit", sl4_d:"Scrutiny überwacht SMART für dich", sl5_t:"Dateien & Medien", sl5_d:"Videos nach Cover statt Dateiname durchsuchen", sl6_t:"Musik & Bücher", sl6_d:"Navidrome und Kavita für deine Bibliothek",
       h_note_b:"So liest du die Werte:", h_note:"Als „gemessen“ markierte Zahlen sind Leerlaufmessungen auf Hardware der N100-Klasse. Wo keine einzelne Zahl ehrlich ist — ein geplanter Job, eine Spitze beim Aktualisieren — sagt die Karte das offen, statt eine zu erfinden.",
       c_kick:"Nach Aufgabe stöbern", c_title:"Vier Kategorien. Sonst nichts.", c_desc:"Filtere die Liste unten oder springe direkt zu einer Gruppe. Passt ein Tool nicht sauber zu einer dieser Aufgaben, kommt es nicht in den Hub.",
       f_all:"Alle Einträge", f_backup:"Self-Hosted & Backup", f_media:"Dateien & Medien", f_prod:"Produktivität & Desktop", f_guides:"Anleitungen & Checklisten",
@@ -729,6 +754,7 @@ html[lang="de"] .btn,html[lang="de"] .filter-btn{hyphens:auto}
       h_lead:"家庭サーバーと日常ユーティリティのための、実測済みの短い精選リスト——何でも載せるディレクトリではありません。各ツールはアイドル時の低消費、明確な用途、そして正直な注意点ひとつで選ばれています。控えめなハードウェアでも、付きっきりにならずに多くを動かせます。",
       h_b1:"精選を見る ↓", h_b2:"セットアップパックを見る",
       h_m1:"全 12 件の精選", h_m2:"ツール 9 件 + ガイド 3 件", h_m3:"軽量優先 — CLI が勝つ場面ではコンテナより CLI", h_m4:"重い管理パネルは標準でなし",
+      sl1_t:"1台のNAS、9つのサービス", sl1_d:"N100クラスで実測したフルパック", sl2_t:"パスワード金庫", sl2_d:"Vaultwarden、アイドル時約7MB", sl3_t:"バックアップと復旧", sl3_d:"Backrestのスナップショットと復旧演習", sl4_t:"ドライブの健康", sl4_d:"ScrutinyがSMARTを見張ります", sl5_t:"ファイルとメディア", sl5_d:"ファイル名ではなくカバーで動画を探す", sl6_t:"音楽と本", sl6_d:"NavidromeとKavitaで自分のライブラリを",
       h_note_b:"占有量の読み方：", h_note:"「実測」とある数字は N100 クラスのハードウェアで測ったアイドル時の値です。単一の数字では正直に表せない場面——定期ジョブや更新時の一時的なスパイク——では、カードにその旨を明記し、数字を作ったりしません。",
       c_kick:"用途で探す", c_title:"カテゴリは 4 つだけ。それ以外はありません。", c_desc:"下のリストを絞り込むか、グループへ直接どうぞ。どれかの用途にきれいに当てはまらないツールは、このハブには入りません。",
       f_all:"すべて", f_backup:"セルフホスト＆バックアップ", f_media:"ファイル＆メディア", f_prod:"生産性＆デスクトップ", f_guides:"ガイド＆チェックリスト",
@@ -847,6 +873,23 @@ html[lang="de"] .btn,html[lang="de"] .filter-btn{hyphens:auto}
   document.getElementById("langSelect").addEventListener("change", function(){
     applyLang(this.value, true);
   });
+})();
+</script>
+<script>
+(function(){
+  var track=document.getElementById('carouselTrack'); if(!track) return;
+  var dotsBox=document.getElementById('carouselDots');
+  var n=track.children.length, dots=[];
+  for(var i=0;i<n;i++){
+    var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Slide '+(i+1));
+    (function(idx){ b.addEventListener('click',function(){ track.scrollTo({left:idx*track.clientWidth,behavior:'smooth'}); }); })(i);
+    dotsBox.appendChild(b); dots.push(b);
+  }
+  function sync(){ var idx=Math.round(track.scrollLeft/track.clientWidth); dots.forEach(function(d,j){ d.setAttribute('aria-current', j===idx?'true':'false'); }); }
+  track.addEventListener('scroll',function(){ requestAnimationFrame(sync); },{passive:true}); sync();
+  var prev=document.getElementById('carPrev'), next=document.getElementById('carNext');
+  if(prev) prev.addEventListener('click',function(){ track.scrollBy({left:-track.clientWidth,behavior:'smooth'}); });
+  if(next) next.addEventListener('click',function(){ track.scrollBy({left:track.clientWidth,behavior:'smooth'}); });
 })();
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
