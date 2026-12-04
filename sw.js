@@ -1,7 +1,7 @@
 /* Self-Hosted Hub service worker: offline cache for the static site.
    Cache-first for same-origin GET requests; network updates the cache
    in the background for the page itself. Bump VERSION to refresh. */
-var VERSION = "hub-v1";
+var VERSION = "hub-v2";
 var CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 
 self.addEventListener("install", function (e) {
