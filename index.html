@@ -36,7 +36,7 @@
   --bg:#0c0f14; --bg2:#11151d; --panel:#151a24; --panel2:#1a202e;
   --line:#232b3a; --line2:#2c364a;
   --text:#e6eaf0; --muted:#9aa4b2; --muted2:#c2cad6;
-  --accent:#34d399; --accent-dim:#12382c; --accent-text:#6ee7b7;
+  --accent:#d9a94a; --accent-dim:#33270e; --accent-text:#ecc97e;
   --amber:#fbbf24; --amber-bg:#2a2110;
   --radius:14px;
   --font:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
@@ -54,7 +54,7 @@ button,[role="button"]{min-height:44px}
 .nav{position:sticky;top:0;z-index:20;background:rgba(12,15,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;font-size:15px;text-decoration:none}
-.logo-mark{width:32px;height:32px;border-radius:8px;background:var(--accent);color:#06130d;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:15px;flex:none}
+.logo-mark{width:32px;height:32px;border-radius:8px;flex:none;object-fit:cover;display:block}
 .logo span small{display:block;font-weight:500;color:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
 .nav-right{display:flex;align-items:center;gap:10px;flex:none}
 .nav-links{display:flex;gap:6px;flex-wrap:wrap}
@@ -72,21 +72,21 @@ button,[role="button"]{min-height:44px}
   .logo{font-size:13.5px;gap:8px;white-space:nowrap;min-width:0}
   .logo span{white-space:nowrap}
   .logo span small{display:none}
-  .logo-mark{width:28px;height:28px;font-size:13px;border-radius:7px}
+  .logo-mark{width:28px;height:28px;border-radius:7px}
   .nav-right{gap:6px}
   .nav-links a{padding:9px 8px;font-size:13px;white-space:nowrap}
 }
 
 /* HERO */
-.hero{padding:56px 0 36px;border-bottom:1px solid var(--line);background:radial-gradient(800px 340px at 20% -40px, rgba(52,211,153,.12), transparent 60%), var(--bg)}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--accent-text);background:var(--accent-dim);border:1px solid #1d4d3a;padding:6px 10px;border-radius:999px;line-height:1.45}
+.hero{padding:56px 0 36px;border-bottom:1px solid var(--line);background:radial-gradient(800px 340px at 20% -40px, rgba(217,169,74,.12), transparent 60%), var(--bg)}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--accent-text);background:var(--accent-dim);border:1px solid #5c4a1e;padding:6px 10px;border-radius:999px;line-height:1.45}
 .hero h1{font-size:clamp(32px,5vw,52px);line-height:1.12;letter-spacing:-.03em;margin:18px 0 14px;max-width:760px}
 .hero h1 em{font-style:normal;color:var(--accent)}
 .hero p.lead{font-size:clamp(16px,2vw,19px);color:var(--muted2);max-width:680px;margin:0}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--font);white-space:normal;text-align:center;line-height:1.4;height:auto}
-.btn-primary{background:var(--accent);color:#06130d}
-.btn-primary:hover{background:#4be0ab}
+.btn-primary{background:var(--accent);color:#1a1405}
+.btn-primary:hover{background:#e6bc63}
 .btn-secondary{background:transparent;color:var(--text);border-color:var(--line2)}
 .btn-secondary:hover{border-color:var(--accent);color:var(--accent-text)}
 .hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
@@ -189,7 +189,7 @@ html[lang="de"] .btn,html[lang="de"] .filter-btn{hyphens:auto}
 
 <header class="nav">
   <div class="container nav-inner">
-    <a class="logo" href="#top"><span class="logo-mark">~/</span><span>Self-Hosted Hub<small>Utility Tools · Curated</small></span></a>
+    <a class="logo" href="#top"><img class="logo-mark" src="icon-192.png" alt=""><span>Self-Hosted Hub<small>Utility Tools · Curated</small></span></a>
     <div class="nav-right">
       <nav class="nav-links" aria-label="Primary">
         <a href="#picks" data-i18n="n_picks">Picks</a>
