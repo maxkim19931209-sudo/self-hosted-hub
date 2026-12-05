@@ -1014,10 +1014,10 @@ html[lang="de"] .btn,html[lang="de"] .filter-btn{hyphens:auto}
   function parseMb(card){
     var fp = card.querySelector('.footprint span');
     if(!fp) return 0;
-    var m = fp.textContent.match(/~?(\d+(?:\.\d+)?)\s*(MB|GB)/i);
+    var m = fp.textContent.match(/~?(\d+(?:\.\d+)?)\s*(MiB|MB|GiB|GB)/i);
     if(!m) return 0;
     var val = parseFloat(m[1]);
-    return m[2].toUpperCase() === 'GB' ? val * 1024 : val;
+    return /GB|GiB/i.test(m[2]) ? val * 1024 : val;
   }
   function updateRam(){
     var total = 0;
