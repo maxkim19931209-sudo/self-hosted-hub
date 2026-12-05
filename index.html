@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -47,6 +47,45 @@
   --term:"VT323",monospace;
   --ink:#2c2620;
 }
+[data-theme="dark"]{
+  --bg:#161310; --bg2:#1e1a16; --panel:#241f1a; --panel2:#2c2620;
+  --line:#3a322a; --line2:#4a4035;
+  --text:#f3ece1; --muted:#a89f91; --muted2:#c7beb0;
+  --accent:#d4a24c; --accent-dim:#3b2e16; --accent-text:#e6b865;
+  --amber:#f59e0b; --amber-bg:#36250b;
+  --ink:#0c0a08;
+}
+[data-theme="dark"] .nav{background:rgba(22,19,16,.92)}
+.theme-btn{background:var(--panel);border:2px solid var(--ink);color:var(--text);font-size:16px;min-width:44px;min-height:44px;padding:0 10px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);display:inline-flex;align-items:center;justify-content:center}
+.theme-btn:hover{border-color:var(--accent)}
+.ram-bar{margin:14px 0 0;padding:12px 16px;background:var(--panel);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.ram-bar strong{font-family:var(--mono);color:var(--accent-text)}
+.ram-pick-btn{margin-top:10px;background:var(--panel2);border:1.5px solid var(--ink);color:var(--text);font-size:12.5px;padding:6px 12px;min-height:36px;cursor:pointer;font-family:var(--mono);align-self:flex-start}
+.ram-pick-btn[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--ink)}
+.pack-actions{margin-top:auto;display:flex;flex-direction:column;gap:8px;width:100%}
+.pack-preview-btn{background:var(--panel2);border:2px solid var(--ink);color:var(--text);padding:10px 14px;font-size:13.5px;font-weight:500;cursor:pointer;text-align:center;width:100%}
+.pack-preview-btn:hover{border-color:var(--accent)}
+.pack-modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:20px}
+.pack-modal.open{display:flex}
+.pack-modal-box{background:var(--panel);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);width:min(760px,100%);max-height:85vh;display:flex;flex-direction:column}
+.pack-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:2px solid var(--ink);background:var(--bg2)}
+.pack-modal-head h3{margin:0;font-family:var(--term);font-size:22px;font-weight:400}
+.pack-modal-body{padding:16px 18px;overflow:auto;flex:1}
+.pack-modal-body pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:12.5px;line-height:1.55;color:var(--text)}
+.replaces-tag{display:inline-block;margin:0 0 8px;padding:2px 8px;font-family:var(--mono);font-size:11.5px;background:var(--accent-dim);color:var(--accent-text);border:1px solid var(--line2)}
+.faq-box{margin-top:24px;background:var(--panel);border:2px solid var(--ink);padding:22px 26px;box-shadow:6px 6px 0 var(--ink)}
+.faq-box h3{margin:0 0 14px;font-family:var(--term);font-size:24px;font-weight:400}
+.faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 24px}
+@media(max-width:760px){.faq-grid{grid-template-columns:1fr}}
+.faq-item strong{display:block;font-size:14.5px;margin-bottom:4px;color:var(--text)}
+.faq-item p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.55}
+.read-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:60;transition:width .08s linear}
+.back-top{position:fixed;right:20px;bottom:20px;z-index:40;width:44px;height:44px;background:var(--panel);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);color:var(--text);font-size:18px;cursor:pointer;display:none;align-items:center;justify-content:center}
+.back-top.show{display:flex}
+.back-top:hover{border-color:var(--accent)}
+.ram-presets{display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%;padding-top:8px;border-top:1px dashed var(--line2);font-size:12.5px;color:var(--muted)}
+.ram-preset-btn{background:var(--panel2);border:1px solid var(--line2);color:var(--text);padding:4px 10px;font-size:12px;min-height:32px;cursor:pointer;font-family:var(--mono)}
+.ram-preset-btn:hover{border-color:var(--accent);color:var(--accent-text)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
@@ -71,7 +110,7 @@ section[id],#top,#packs{scroll-margin-top:88px}
 /* LANGUAGE SWITCHER */
 .lang-select{appearance:none;-webkit-appearance:none;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%232c2620' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center;border:2px solid var(--ink);color:var(--text);font-family:var(--font);font-size:13.5px;font-weight:500;padding:10px 28px 10px 12px;border-radius:0;box-shadow:3px 3px 0 var(--ink);min-height:44px;max-width:150px;cursor:pointer;line-height:1.3}
 .lang-select:hover{border-color:var(--accent)}
-.lang-select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lang-select:focus-visible,.nav-links a:focus-visible,.btn:focus-visible,.car-btn:focus-visible,.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:480px){.lang-select{max-width:104px;font-size:12.5px;padding-left:8px}}
 @media(max-width:480px){
   .nav-inner{gap:8px;padding:10px 0;flex-wrap:nowrap}
@@ -90,12 +129,13 @@ section[id],#top,#packs{scroll-margin-top:88px}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:36px}}
 .hero-art{position:relative;max-width:520px;justify-self:end;width:100%}
 @media(max-width:900px){.hero-art{justify-self:center}}
-.carousel{position:relative;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);background:#f7f2e7}
+.carousel{position:relative;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);background:var(--panel2);overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
+.carousel:hover{transform:translate(-2px,-2px);box-shadow:12px 12px 0 var(--ink)}
 .carousel-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .carousel-track::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:start;margin:0;position:relative}
-.slide img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block}
-.slide figcaption{position:absolute;left:0;right:0;bottom:0;background:rgba(250,246,241,.95);border-top:3px solid var(--ink);padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.slide{flex:0 0 100%;scroll-snap-align:start;margin:0;position:relative;display:flex;flex-direction:column}
+.slide img,.slide svg{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+.slide figcaption{background:var(--panel);border-top:3px solid var(--ink);padding:12px 16px;display:flex;flex-direction:column;gap:2px}
 .slide figcaption strong{font-family:var(--term);font-weight:400;font-size:26px;line-height:1.1;color:var(--text)}
 .slide figcaption span{font-size:13.5px;color:var(--muted2);line-height:1.45}
 .car-btn{position:absolute;top:40%;width:38px;height:38px;min-height:0;border:2px solid var(--ink);background:#fff;color:var(--ink);font-family:var(--pixel);font-size:11px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;z-index:2;display:grid;place-items:center;padding:0}
@@ -103,8 +143,8 @@ section[id],#top,#packs{scroll-margin-top:88px}
 .car-prev{left:10px}
 .car-next{right:10px}
 .carousel-dots{display:flex;gap:8px;justify-content:center;margin-top:16px}
-.carousel-dots button{width:12px;height:12px;min-height:0;padding:0;border:2px solid var(--ink);background:#fff;cursor:pointer;border-radius:0}
-.carousel-dots button[aria-current="true"]{background:var(--accent)}
+.carousel-dots button{width:12px;height:10px;min-height:0;padding:0;border:2px solid var(--ink);background:var(--panel);cursor:pointer;border-radius:0;transition:width .18s ease,background .18s ease}
+.carousel-dots button[aria-current="true"]{width:26px;background:var(--accent)}
 .hero-badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--term);font-size:17px;color:var(--accent-text);background:var(--accent-dim);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:5px 11px;border-radius:0;line-height:1.3}
 .hero h1{font-family:var(--term);font-weight:400;font-size:clamp(52px,7vw,92px);line-height:.95;letter-spacing:.01em;margin:22px 0 16px}
 .hero h1 em{font-style:normal;color:var(--accent)}
@@ -243,6 +283,7 @@ html[lang="de"] .btn,html[lang="de"] .filter-btn{hyphens:auto}
         <option value="de">Deutsch</option>
         <option value="ja">日本語</option>
       </select>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
     </div>
   </div>
 </header>
@@ -253,7 +294,7 @@ html[lang="de"] .btn,html[lang="de"] .filter-btn{hyphens:auto}
     <div class="container">
       <div class="hero-grid">
         <div class="hero-copy">
-          <span class="hero-badge" data-i18n="h_badge">● Tested on low-power NAS hardware — N100-class, 4–8 GB RAM</span>
+          <span class="hero-badge" data-i18n="h_badge">● Tested on low-power NAS hardware — N100-class, 4–8 GB RAM · Verified 2026-12</span>
           <h1><span data-i18n="h_t1">Self-hosted tools that</span> <em data-i18n="h_t2">earn their RAM.</em></h1>
           <p class="lead" data-i18n="h_lead">A short, tested list for home servers and everyday utilities — not a directory of everything. Every pick is chosen for low idle use, a clear job, and one honest pitfall, so you can run more on modest hardware without babysitting it.</p>
           <div class="hero-actions">
@@ -264,12 +305,12 @@ html[lang="de"] .btn,html[lang="de"] .filter-btn{hyphens:auto}
         <div class="hero-art">
           <div class="carousel">
             <div class="carousel-track" id="carouselTrack">
-              <figure class="slide"><img src="slide-1.png" alt="" width="880" height="880"><figcaption><strong data-i18n="sl1_t">One NAS, nine services</strong><span data-i18n="sl1_d">The full pack, measured on N100-class hardware</span></figcaption></figure>
-              <figure class="slide"><img src="slide-2.png" alt="" width="880" height="880"><figcaption><strong data-i18n="sl2_t">Password vault</strong><span data-i18n="sl2_d">Vaultwarden at ~7 MB idle</span></figcaption></figure>
-              <figure class="slide"><img src="slide-3.png" alt="" width="880" height="880"><figcaption><strong data-i18n="sl3_t">Backup &amp; restore</strong><span data-i18n="sl3_d">Backrest snapshots plus a restore drill</span></figcaption></figure>
-              <figure class="slide"><img src="slide-4.png" alt="" width="880" height="880"><figcaption><strong data-i18n="sl4_t">Drive health</strong><span data-i18n="sl4_d">Scrutiny watches SMART so you don't have to</span></figcaption></figure>
-              <figure class="slide"><img src="slide-5.png" alt="" width="880" height="880"><figcaption><strong data-i18n="sl5_t">Files &amp; media</strong><span data-i18n="sl5_d">Browse videos by cover, not filename</span></figcaption></figure>
-              <figure class="slide"><img src="slide-6.png" alt="" width="880" height="880"><figcaption><strong data-i18n="sl6_t">Music &amp; books</strong><span data-i18n="sl6_d">Navidrome and Kavita for your own library</span></figcaption></figure>
+              <figure class="slide"><svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One NAS, nine services"><rect width="480" height="360" fill="var(--bg2)"/><g stroke="var(--line2)" stroke-width="1" opacity=".5"><path d="M0 90H480M0 180H480M0 270H480M120 0V360M240 0V360M360 0V360"/></g><rect x="135" y="65" width="210" height="230" rx="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><rect x="155" y="90" width="170" height="44" rx="4" fill="var(--panel2)" stroke="var(--ink)" stroke-width="2"/><circle cx="175" cy="112" r="5" fill="var(--accent)"/><rect x="192" y="108" width="110" height="8" rx="4" fill="var(--line2)"/><rect x="155" y="148" width="170" height="44" rx="4" fill="var(--panel2)" stroke="var(--ink)" stroke-width="2"/><circle cx="175" cy="170" r="5" fill="var(--accent)"/><rect x="192" y="166" width="110" height="8" rx="4" fill="var(--line2)"/><rect x="155" y="206" width="170" height="44" rx="4" fill="var(--panel2)" stroke="var(--ink)" stroke-width="2"/><circle cx="175" cy="228" r="5" fill="var(--accent)"/><rect x="192" y="224" width="110" height="8" rx="4" fill="var(--line2)"/><circle cx="320" cy="272" r="6" fill="var(--accent)"/><rect x="160" y="268" width="60" height="8" rx="4" fill="var(--ink)" opacity=".2"/></svg><figcaption><strong data-i18n="sl1_t">One NAS, nine services</strong><span data-i18n="sl1_d">The full pack, measured on N100-class hardware</span></figcaption></figure>
+              <figure class="slide"><svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Password vault"><rect width="480" height="360" fill="var(--bg2)"/><circle cx="240" cy="180" r="120" fill="var(--accent-dim)" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 6"/><path d="M240 80L325 115V185C325 240 288 282 240 300C192 282 155 240 155 185V115L240 80Z" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><circle cx="240" cy="175" r="32" fill="var(--panel2)" stroke="var(--ink)" stroke-width="2.5"/><path d="M240 162V188M227 175H253" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><rect x="195" y="222" width="90" height="12" rx="6" fill="var(--accent)"/></svg><figcaption><strong data-i18n="sl2_t">Password vault</strong><span data-i18n="sl2_d">Vaultwarden at ~7 MB idle</span></figcaption></figure>
+              <figure class="slide"><svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Backup and restore"><rect width="480" height="360" fill="var(--bg2)"/><rect x="85" y="110" width="120" height="140" rx="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><rect x="275" y="110" width="120" height="140" rx="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><path d="M215 155H265M253 143L265 155L253 167" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M265 205H215M227 193L215 205L227 217" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="105" y="135" width="80" height="14" rx="3" fill="var(--accent-dim)" stroke="var(--ink)" stroke-width="1.5"/><rect x="105" y="165" width="80" height="14" rx="3" fill="var(--panel2)" stroke="var(--ink)" stroke-width="1.5"/><rect x="295" y="135" width="80" height="14" rx="3" fill="var(--accent)"/><rect x="295" y="165" width="80" height="14" rx="3" fill="var(--accent-dim)" stroke="var(--ink)" stroke-width="1.5"/></svg><figcaption><strong data-i18n="sl3_t">Backup &amp; restore</strong><span data-i18n="sl3_d">Backrest snapshots plus a restore drill</span></figcaption></figure>
+              <figure class="slide"><svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Drive health"><rect width="480" height="360" fill="var(--bg2)"/><rect x="120" y="75" width="240" height="210" rx="10" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><circle cx="240" cy="155" r="52" fill="var(--panel2)" stroke="var(--ink)" stroke-width="2.5"/><circle cx="240" cy="155" r="16" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><path d="M145 245H190L208 220L226 262L246 232L262 245H335" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption><strong data-i18n="sl4_t">Drive health</strong><span data-i18n="sl4_d">Scrutiny watches SMART so you don't have to</span></figcaption></figure>
+              <figure class="slide"><svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Files and media"><rect width="480" height="360" fill="var(--bg2)"/><path d="M95 105H185L205 130H385V265H95V105Z" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><rect x="130" y="155" width="95" height="80" rx="4" fill="var(--accent-dim)" stroke="var(--ink)" stroke-width="2"/><polygon points="168,180 168,210 194,195" fill="var(--accent)" stroke="var(--ink)" stroke-width="1.5"/><rect x="245" y="155" width="105" height="20" rx="3" fill="var(--panel2)" stroke="var(--ink)" stroke-width="2"/><rect x="245" y="190" width="80" height="14" rx="3" fill="var(--line2)"/><rect x="245" y="216" width="95" height="14" rx="3" fill="var(--line2)"/></svg><figcaption><strong data-i18n="sl5_t">Files &amp; media</strong><span data-i18n="sl5_d">Browse videos by cover, not filename</span></figcaption></figure>
+              <figure class="slide"><svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Music and books"><rect width="480" height="360" fill="var(--bg2)"/><circle cx="185" cy="180" r="82" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><circle cx="185" cy="180" r="54" fill="none" stroke="var(--line2)" stroke-width="2"/><circle cx="185" cy="180" r="24" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/><circle cx="185" cy="180" r="6" fill="var(--panel)"/><rect x="285" y="105" width="38" height="150" rx="3" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/><rect x="330" y="120" width="38" height="135" rx="3" fill="var(--accent-dim)" stroke="var(--ink)" stroke-width="2.5"/><rect x="295" y="130" width="18" height="40" fill="var(--accent)"/></svg><figcaption><strong data-i18n="sl6_t">Music &amp; books</strong><span data-i18n="sl6_d">Navidrome and Kavita for your own library</span></figcaption></figure>
             </div>
             <button class="car-btn car-prev" id="carPrev" type="button" aria-label="Previous slide">◀</button>
             <button class="car-btn car-next" id="carNext" type="button" aria-label="Next slide">▶</button>
@@ -323,6 +364,20 @@ html[lang="de"] .btn,html[lang="de"] .filter-btn{hyphens:auto}
         <button class="filter-btn" data-filter="media" aria-pressed="false"><span data-i18n="f_media">File &amp; Media</span><span class="fb-count">3</span></button>
         <button class="filter-btn" data-filter="productivity" aria-pressed="false"><span data-i18n="f_prod">Productivity &amp; Desktop</span><span class="fb-count">3</span></button>
         <button class="filter-btn" data-filter="guides" aria-pressed="false"><span data-i18n="f_guides">Guides &amp; Checklists</span><span class="fb-count">3</span></button>
+      </div>
+      <div class="ram-bar" id="ramBar">
+        <span id="ramSummary">RAM Estimator: <strong>0</strong> selected · <strong>~0 MB</strong> idle</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="ram-pick-btn" id="ramExport" type="button" style="margin-top:0;background:var(--accent);color:#fff">Export Compose</button>
+          <button class="ram-pick-btn" id="ramShare" type="button" style="margin-top:0">Copy Share Link</button>
+          <button class="ram-pick-btn" id="ramClear" type="button" style="margin-top:0">Clear</button>
+        </div>
+        <div class="ram-presets">
+          <span>Presets:</span>
+          <button class="ram-preset-btn" data-preset="vaultwarden,backrest,scrutiny" type="button">4GB NAS Starter</button>
+          <button class="ram-preset-btn" data-preset="filebrowser-quantum,navidrome,kavita" type="button">Media &amp; Books</button>
+          <button class="ram-preset-btn" data-preset="freshrss,glance" type="button">Minimal Dashboard</button>
+        </div>
       </div>
 
       <div class="cards" id="cards">
@@ -538,6 +593,27 @@ html[lang="de"] .btn,html[lang="de"] .filter-btn{hyphens:auto}
   </div>
 
   <!-- FOOTER -->
+      <div class="faq-box">
+        <h3>Quick FAQ · Low-Power NAS</h3>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <strong>Can 4 GB RAM run all 9 picks together?</strong>
+            <p>Yes at idle (~450 MB total), provided you set Docker <code>mem_limit</code> and avoid running heavy Kavita library scans at the same time as backups.</p>
+          </div>
+          <div class="faq-item">
+            <strong>Do I need a public IP or open router ports?</strong>
+            <p>No. Bind containers to <code>127.0.0.1</code> and reach them over Tailscale or a local reverse proxy.</p>
+          </div>
+          <div class="faq-item">
+            <strong>Why are these measured at idle?</strong>
+            <p>Idle RSS shows baseline cost on 24/7 hardware. Active peaks (video thumbnails, initial scans) are noted in each card's Watch Out.</p>
+          </div>
+          <div class="faq-item">
+            <strong>Which pick should I install first?</strong>
+            <p>Start with Backrest (backups) and Scrutiny (drive health), then add Vaultwarden behind HTTPS.</p>
+          </div>
+        </div>
+      </div>
   <footer id="about">
     <div class="container">
       <div class="footer-grid">
@@ -854,6 +930,7 @@ html[lang="de"] .btn,html[lang="de"] .filter-btn{hyphens:auto}
     tailscale: "# Tailscale-Only Access Pattern\n\nGoal: reach home services from anywhere, open no public ports, and keep admin surfaces off the open internet.\n\n## Access-boundary decision table\n\n| Boundary | Use it for | How it is reached | Examples from the 9 picks |\n|---|---|---|---|\n| LAN only | Services you never need away from home, or that are dangerous to expose | Home network only; nothing published beyond the router | Scrutiny collector details, first-run setup wizards, Dockge while you are still configuring |\n| Tailnet only | Your daily drivers: passwords, files, music, dashboards | Devices signed into your tailnet, via MagicDNS names | Vaultwarden, Backrest UI, FileBrowser Quantum, Navidrome, Kavita, FreshRSS, Glance |\n| HTTPS reverse proxy required | Anything a browser demands HTTPS for, or that non-tailnet people must reach | Reverse proxy (Caddy / Traefik / nginx) terminating TLS, ideally still bound to the tailnet interface | Vaultwarden (Bitwarden clients require HTTPS), any service you deliberately share with family who are not on the tailnet |\n\nRule of thumb: default to tailnet only. Promote a service to the reverse-proxy row only when you can name the reason.\n\n## Binding examples\n\nBind a container to the host's Tailscale IP (find it with `tailscale ip -4`, it starts with `100.`):\n\n```yaml\nservices:\n  backrest:\n    image: garethgeorge/backrest:latest\n    restart: unless-stopped\n    mem_limit: 512m\n    ports:\n      - \"100.x.x.x:9898:9898\"   # replace 100.x.x.x with this host's Tailscale IP\n```\n\nOr keep the container on localhost and let Tailscale Serve publish it to your tailnet over HTTPS:\n\n```yaml\n    ports:\n      - \"127.0.0.1:9898:9898\"   # container never leaves loopback\n```\n\n```bash\ntailscale serve --bg 9898\n# Backrest is now reachable at https://<machine>.<tailnet>.ts.net by tailnet devices only\n```\n\nUse MagicDNS names (`https://nas.<tailnet>.ts.net`) instead of raw `100.x` addresses in bookmarks and dashboards - names survive IP changes, addresses do not.\n\n## What stays LAN-only, even with a tailnet\n\n- Router, switch and NAS vendor admin panels you have not deliberately reviewed\n- Docker socket proxies and anything that can control the host\n- First-run / setup endpoints of a new service, until the admin account exists and setup is locked\n\n## Verification checklist\n\n- [ ] From a phone on mobile data (Wi-Fi off), open each service by its MagicDNS name - it must load\n- [ ] From the same phone, try the host's public IP and the service port - it must NOT load\n- [ ] `docker ps` shows host bindings as `127.0.0.1` or the `100.x` tailnet IP, never `0.0.0.0` for admin UIs\n- [ ] Router has no port-forwarding rules pointing at these services\n- [ ] Vaultwarden answers over HTTPS (via proxy or Tailscale Serve), not plain HTTP\n- [ ] A device that is not in the tailnet cannot resolve or reach the MagicDNS names\n- [ ] Tailnet ACLs: only your devices (or a tagged server group) can reach the NAS ports\n\nRemember: a link on a dashboard is not access control. The bind on the service itself is.\n",
     backup: "# Backup & Restore Test Checklist\n\nWorks with Backrest / restic, but the inventory and the drill apply to any backup tool.\n\n## 1. Data-folder inventory - tick off every directory you would cry about losing\n\nConfig & accounts (small, irreplaceable):\n- [ ] Vaultwarden data folder (vaults, attachments, config) - back up separately from everything else\n- [ ] FreshRSS data (feeds, read state) and its database\n- [ ] Glance config YAML (tiny, but it is your whole dashboard)\n- [ ] Every stack's `docker-compose.yml` + `.env` files\n- [ ] Reverse-proxy config and TLS settings (if hand-written)\n\nLibraries & state (medium, painful to rebuild):\n- [ ] Navidrome data folder (library database, playlists, play counts) - the music files themselves are a separate, larger job\n- [ ] Kavita data folder (library database, reading progress)\n- [ ] FileBrowser Quantum database (users, shares, settings)\n- [ ] Scrutiny config (history is nice to keep; the tool itself is re-installable)\n\nSystem:\n- [ ] NAS / host config exports you cannot recreate from the compose files\n- [ ] A note of what is deliberately NOT backed up (caches, thumbnails - they regenerate)\n\n## 2. Snapshot cadence by data tier\n\n| Tier | What | Suggested cadence | Retention |\n|---|---|---|---|\n| Tier 1 - accounts & config | Vaultwarden, compose files, proxy config, Glance YAML | Daily (or on every change for compose files, via git) | 30 daily snapshots |\n| Tier 2 - app state | FreshRSS, Navidrome, Kavita, FileBrowser databases | Daily to every 2 days | 14-30 snapshots |\n| Tier 3 - media libraries | Music, books, videos | Weekly, or after big imports | 4-8 snapshots; consider a second copy off-box |\n| Off-box copy | Tier 1 + Tier 2 at minimum | Weekly sync to a second location (external drive, second machine, or encrypted cloud bucket) | Keep the last 4 weekly copies |\n\nA backup that only exists on the same box is protection against deletion, not against disk failure or theft.\n\n## 3. The 15-minute restore drill (temporary folder, nothing overwritten)\n\nDo this once after setup, then quarterly. Time it - the point is that it stays boring.\n\n1. **(2 min)** In Backrest, pick one small Tier 1 or Tier 2 service - FreshRSS or Glance config is ideal for a first run.\n2. **(1 min)** Note the snapshot ID and date you are restoring from. Write it down; future-you needs to know which snapshot was proven good.\n3. **(3 min)** Restore that snapshot into a *new temporary folder* (e.g. `restore-test-2026/`), never over the live data folder.\n4. **(4 min)** Open the restored data and verify one real item: a feed and its read state, the dashboard layout, a playlist - something you recognise, not just a file listing.\n5. **(2 min)** Check file counts / sizes against the live folder. Wildly different numbers mean the backup job is missing a path - fix the inventory in section 1.\n6. **(2 min)** Delete the temporary folder, log the drill date and the snapshot ID next to this checklist.\n7. **(1 min)** Schedule the next drill now, while you are thinking about it.\n\n## Sign-off\n\n- [ ] Inventory above matches the folders that actually exist on the host\n- [ ] Every Tier 1 folder appears in at least one backup job\n- [ ] One off-box copy exists and is not on the same disk\n- [ ] Restore drill completed once, date logged: ____________\n\nRemember: a green backup job is not proof of recovery. The drill is the proof.\n"
   };
+  window.packs = packs;
   document.querySelectorAll('[data-download]').forEach(function(btn){
     btn.addEventListener('click', function(){
       var key = btn.getAttribute('data-download');
@@ -895,6 +972,205 @@ html[lang="de"] .btn,html[lang="de"] .filter-btn{hyphens:auto}
   var prev=document.getElementById('carPrev'), next=document.getElementById('carNext');
   if(prev) prev.addEventListener('click',function(){ track.scrollBy({left:-track.clientWidth,behavior:'smooth'}); });
   if(next) next.addEventListener('click',function(){ track.scrollBy({left:track.clientWidth,behavior:'smooth'}); });
+})();
+</script>
+<div class="pack-modal" id="packModal" role="dialog" aria-modal="true" aria-labelledby="packModalTitle">
+  <div class="pack-modal-box">
+    <div class="pack-modal-head">
+      <h3 id="packModalTitle">Pack Preview</h3>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-primary" id="packCopyBtn" type="button" style="padding:8px 14px;font-size:13px">Copy</button>
+        <button class="btn btn-secondary" id="packCloseBtn" type="button" style="padding:8px 14px;font-size:13px">Close</button>
+      </div>
+    </div>
+    <div class="pack-modal-body"><pre id="packModalPre"></pre></div>
+  </div>
+</div>
+<script>
+(function(){
+  /* 1. 暗色模式切换 */
+  var tBtn = document.getElementById('themeBtn');
+  var root = document.documentElement;
+  function setTheme(dark){
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    if(tBtn) tBtn.textContent = dark ? '☀️' : '🌙';
+    try{ localStorage.setItem('hub-theme', dark ? 'dark' : 'light'); }catch(e){}
+  }
+  var savedTheme = null;
+  try{ savedTheme = localStorage.getItem('hub-theme'); }catch(e){}
+  setTheme(savedTheme ? savedTheme === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches));
+  if(tBtn) tBtn.addEventListener('click', function(){ setTheme(root.getAttribute('data-theme') !== 'dark'); });
+
+  /* 2. 精选工具总内存估算器（支持 URL 分享） */
+  var ramSummary = document.getElementById('ramSummary');
+  var ramClear = document.getElementById('ramClear');
+  var ramShare = document.getElementById('ramShare');
+  var selectedCards = new Set();
+  var cardBySlug = {};
+  function getSlug(card){
+    var h = card.querySelector('h3');
+    return h ? h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : '';
+  }
+  function parseMb(card){
+    var fp = card.querySelector('.footprint span');
+    if(!fp) return 0;
+    var m = fp.textContent.match(/~?(\d+(?:\.\d+)?)\s*(MB|GB)/i);
+    if(!m) return 0;
+    var val = parseFloat(m[1]);
+    return m[2].toUpperCase() === 'GB' ? val * 1024 : val;
+  }
+  function updateRam(){
+    var total = 0;
+    selectedCards.forEach(function(c){ total += parseMb(c); });
+    var hint = total === 0 ? '' : (total <= 512 ? ' · 1GB+ RAM OK' : (total <= 1500 ? ' · 4GB+ RAM recommended' : ' · 8GB+ RAM recommended'));
+    if(ramSummary) ramSummary.innerHTML = 'RAM Estimator: <strong>' + selectedCards.size + '</strong> selected · <strong>~' + Math.round(total) + ' MB</strong> idle' + hint;
+  }
+  function toggleCard(card, forceOn){
+    var btn = card.querySelector('.ram-pick-btn');
+    var on = typeof forceOn === 'boolean' ? !forceOn : selectedCards.has(card);
+    if(on){ selectedCards.delete(card); if(btn){ btn.setAttribute('aria-pressed', 'false'); btn.textContent = '+ Add to RAM estimate'; } }
+    else{ selectedCards.add(card); if(btn){ btn.setAttribute('aria-pressed', 'true'); btn.textContent = '✓ Added to estimate'; } }
+  }
+  document.querySelectorAll('#cards .card').forEach(function(card){
+    if(card.getAttribute('data-cat') === 'guides') return;
+    var slug = getSlug(card);
+    if(slug) cardBySlug[slug] = card;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ram-pick-btn';
+    btn.setAttribute('aria-pressed', 'false');
+    btn.textContent = '+ Add to RAM estimate';
+    btn.addEventListener('click', function(){ toggleCard(card); updateRam(); });
+    card.appendChild(btn);
+  });
+  try{
+    var pickParam = new URLSearchParams(window.location.search).get('pick');
+    if(pickParam){
+      pickParam.split(',').forEach(function(s){ if(cardBySlug[s]) toggleCard(cardBySlug[s], true); });
+      updateRam();
+    }
+  }catch(e){}
+  if(ramShare) ramShare.addEventListener('click', function(){
+    var slugs = [];
+    selectedCards.forEach(function(c){ var s = getSlug(c); if(s) slugs.push(s); });
+    var url = new URL(window.location.href);
+    if(slugs.length) url.searchParams.set('pick', slugs.join(',')); else url.searchParams.delete('pick');
+    url.hash = 'picks';
+    if(navigator.clipboard) navigator.clipboard.writeText(url.toString()).then(function(){
+      ramShare.textContent = 'Link Copied ✓';
+      setTimeout(function(){ ramShare.textContent = 'Copy Share Link'; }, 2000);
+    });
+  });
+  if(ramClear) ramClear.addEventListener('click', function(){
+    selectedCards.clear();
+    document.querySelectorAll('.ram-pick-btn[aria-pressed="true"]').forEach(function(b){
+      b.setAttribute('aria-pressed', 'false'); b.textContent = '+ Add to RAM estimate';
+    });
+    updateRam();
+  });
+
+  /* 2.5 为工具卡片注入 Replaces 标签 + Export Compose */
+  var REPLACES = {
+    'vaultwarden': 'Replaces: 1Password / Bitwarden Cloud',
+    'backrest': 'Replaces: Cloud Backup UIs',
+    'scrutiny': 'Replaces: Paid SMART Monitors',
+    'filebrowser-quantum': 'Replaces: Dropbox / Nextcloud Files',
+    'navidrome': 'Replaces: Spotify / Apple Music',
+    'kavita': 'Replaces: Kindle / ComiXology',
+    'freshrss': 'Replaces: Feedly / Inoreader',
+    'glance': 'Replaces: Paid Startpages',
+    'rtk': 'CLI · Zero Resident RAM'
+  };
+  var COMPOSE_SNIPPETS = {
+    'vaultwarden': "  vaultwarden:\n    image: vaultwarden/server:latest\n    restart: unless-stopped\n    mem_limit: 256m\n    ports: [\"127.0.0.1:8081:80\"]\n    volumes: [\"/srv/selfhosted/data/vaultwarden:/data\"]",
+    'backrest': "  backrest:\n    image: garethgeorge/backrest:latest\n    restart: unless-stopped\n    mem_limit: 512m\n    ports: [\"127.0.0.1:9898:9898\"]\n    volumes: [\"/srv/selfhosted/data/backrest:/data\"]",
+    'scrutiny': "  scrutiny:\n    image: ghcr.io/analogj/scrutiny:master-omnibus\n    restart: unless-stopped\n    mem_limit: 512m\n    cap_add: [\"SYS_RAWIO\"]\n    ports: [\"127.0.0.1:8082:8080\"]\n    volumes: [\"/srv/selfhosted/data/scrutiny:/opt/scrutiny/config\", \"/dev:/dev:ro\"]",
+    'filebrowser-quantum': "  filebrowser:\n    image: gtstef/filebrowser:latest\n    restart: unless-stopped\n    mem_limit: 512m\n    ports: [\"127.0.0.1:8083:80\"]\n    volumes: [\"/srv/selfhosted/media:/srv:ro\"]",
+    'navidrome': "  navidrome:\n    image: deluan/navidrome:latest\n    restart: unless-stopped\n    mem_limit: 256m\n    ports: [\"127.0.0.1:4533:4533\"]\n    volumes: [\"/srv/selfhosted/data/navidrome:/data\", \"/srv/selfhosted/media/music:/music:ro\"]",
+    'kavita': "  kavita:\n    image: jvmilazz0/kavita:latest\n    restart: unless-stopped\n    mem_limit: 1g\n    ports: [\"127.0.0.1:5000:5000\"]\n    volumes: [\"/srv/selfhosted/data/kavita:/kavita/config\", \"/srv/selfhosted/media/books:/books:ro\"]",
+    'freshrss': "  freshrss:\n    image: freshrss/freshrss:latest\n    restart: unless-stopped\n    mem_limit: 512m\n    ports: [\"127.0.0.1:8084:80\"]\n    volumes: [\"/srv/selfhosted/data/freshrss:/var/www/FreshRSS/data\"]",
+    'glance': "  glance:\n    image: glanceapp/glance:latest\n    restart: unless-stopped\n    mem_limit: 128m\n    ports: [\"127.0.0.1:8085:8080\"]\n    volumes: [\"/srv/selfhosted/data/glance:/app/config\"]"
+  };
+  Object.keys(cardBySlug).forEach(function(slug){
+    if(REPLACES[slug]){
+      var card = cardBySlug[slug];
+      var one = card.querySelector('.one-liner');
+      if(one){
+        var tag = document.createElement('span');
+        tag.className = 'replaces-tag';
+        tag.textContent = REPLACES[slug];
+        one.insertAdjacentElement('beforebegin', tag);
+      }
+    }
+  });
+  var ramExport = document.getElementById('ramExport');
+  if(ramExport) ramExport.addEventListener('click', function(){
+    var lines = ["services:"];
+    var count = 0;
+    selectedCards.forEach(function(c){
+      var s = getSlug(c);
+      if(COMPOSE_SNIPPETS[s]){ lines.push(COMPOSE_SNIPPETS[s]); count++; }
+    });
+    modalTitle.textContent = count ? 'docker-compose.yml (' + count + ' services)' : 'docker-compose.yml';
+    modalPre.textContent = count ? lines.join('\n\n') : '# Please select at least one Docker service card above first.';
+    copyBtn.textContent = 'Copy';
+    modal.classList.add('open');
+  });
+
+  /* 3. 配置包在线预览与一键复制 */
+  var modal = document.getElementById('packModal');
+  var modalTitle = document.getElementById('packModalTitle');
+  var modalPre = document.getElementById('packModalPre');
+  var copyBtn = document.getElementById('packCopyBtn');
+  var closeBtn = document.getElementById('packCloseBtn');
+  document.querySelectorAll('[data-download]').forEach(function(dlBtn){
+    var key = dlBtn.getAttribute('data-download');
+    var pBtn = document.createElement('button');
+    pBtn.type = 'button';
+    pBtn.className = 'pack-preview-btn';
+    pBtn.textContent = 'Preview & Copy (.md)';
+    pBtn.addEventListener('click', function(){
+      if(typeof packs === 'undefined' || !packs[key]) return;
+      modalTitle.textContent = 'self-hosted-hub-' + key + '.md';
+      modalPre.textContent = packs[key];
+      copyBtn.textContent = 'Copy';
+      modal.classList.add('open');
+    });
+    dlBtn.insertAdjacentElement('afterend', pBtn);
+  });
+  if(copyBtn) copyBtn.addEventListener('click', function(){
+    if(navigator.clipboard) navigator.clipboard.writeText(modalPre.textContent).then(function(){
+      copyBtn.textContent = 'Copied ✓';
+      setTimeout(function(){ copyBtn.textContent = 'Copy'; }, 2000);
+    });
+  });
+  if(closeBtn) closeBtn.addEventListener('click', function(){ modal.classList.remove('open'); });
+  if(modal) modal.addEventListener('click', function(e){ if(e.target === modal) modal.classList.remove('open'); });
+
+  /* 4. 预设场景一键勾选 */
+  document.querySelectorAll('.ram-preset-btn').forEach(function(pBtn){
+    pBtn.addEventListener('click', function(){
+      selectedCards.clear();
+      document.querySelectorAll('.ram-pick-btn[aria-pressed="true"]').forEach(function(b){
+        b.setAttribute('aria-pressed', 'false'); b.textContent = '+ Add to RAM estimate';
+      });
+      pBtn.getAttribute('data-preset').split(',').forEach(function(s){
+        if(cardBySlug[s]) toggleCard(cardBySlug[s], true);
+      });
+      updateRam();
+    });
+  });
+
+  /* 5. 阅读进度条与回到顶部按钮 */
+  var prog = document.createElement('div'); prog.className = 'read-progress'; document.body.appendChild(prog);
+  var topBtn = document.createElement('button'); topBtn.type = 'button'; topBtn.className = 'back-top';
+  topBtn.setAttribute('aria-label', 'Back to top'); topBtn.textContent = '↑'; document.body.appendChild(topBtn);
+  topBtn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + '%';
+    topBtn.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
 })();
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
