@@ -107,6 +107,7 @@
 html {
   scroll-behavior: smooth;
   text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -120,6 +121,7 @@ body {
   line-height: 1.62;
   -webkit-font-smoothing: antialiased;
   overflow-wrap: break-word;
+  overflow-x: clip;
 }
 
 a {
@@ -548,16 +550,23 @@ section[id],
     display: none;
   }
   .logo-name {
-    font-size: 9.5px;
+    font-size: 9px;
   }
   .logo-mark {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
   }
   .lang-select {
-    max-width: 102px;
+    max-width: 124px;
     font-size: 12px;
-    padding-left: 8px;
+    padding-left: 9px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 400px) {
+  .logo-text {
+    display: none;
   }
 }
 
@@ -578,6 +587,16 @@ section[id],
   grid-template-columns: 1.08fr 0.92fr;
   gap: 44px;
   align-items: center;
+}
+
+.hero-grid > *,
+.lab-bento > *,
+.cat-grid > *,
+.cards > *,
+.packs > *,
+.cluster-grid > *,
+.guide-layout > * {
+  min-width: 0;
 }
 
 @media (max-width: 960px) {
@@ -2375,8 +2394,9 @@ html[lang="de"] .filter-btn {
 
 @media (max-width: 520px) {
   .proof-row {
-    grid-template-columns: 96px 1fr 68px;
-    font-size: 11px;
+    grid-template-columns: 118px 1fr 64px;
+    font-size: 10.5px;
+    gap: 8px;
   }
 }
 
@@ -2439,13 +2459,14 @@ html[lang="de"] .filter-btn {
 }
 
 .slot-btn {
+  min-width: 0;
   min-height: 32px;
-  padding: 4px 4px;
+  padding: 4px 2px;
   background: var(--surface);
   border: 1.5px solid var(--border);
   box-shadow: 2px 2px 0 var(--shadow-color);
   font-family: var(--font-pixel);
-  font-size: 9.5px;
+  font-size: 9px;
   color: var(--muted-2);
   cursor: pointer;
   display: flex;
@@ -2453,6 +2474,7 @@ html[lang="de"] .filter-btn {
   align-items: center;
   justify-content: center;
   gap: 2px;
+  overflow: hidden;
   transition: transform 0.1s steps(2), background 0.12s ease, color 0.12s ease;
 }
 
@@ -2962,10 +2984,13 @@ html[lang="de"] .filter-btn {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--amber-ink);
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 /* ==========================================================================

@@ -1,9 +1,9 @@
 /* Self-Hosted Hub Service Worker：静态站点离线缓存（含主题集群内页） */
-var VERSION = "hub-v23";
+var VERSION = "hub-v24";
 var CORE = [
   "./",
   "./index.html",
-  "./styles.css?v=19",
+  "./styles.css?v=24",
   "./app.js?v=18",
   "./analytics.js?v=23",
   "./guide.js?v=18",
