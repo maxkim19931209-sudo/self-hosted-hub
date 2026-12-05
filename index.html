@@ -15,7 +15,7 @@
 <meta name="description" content="Lightweight self-hosted tools for low-memory NAS (N100, 4–8 GB): Vaultwarden, Backrest, Scrutiny, Docker Compose packs &amp; Tailscale guides with measured footprints.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://maxkim19931209-sudo.github.io/self-hosted-hub/">
-<meta name="theme-color" content="#f6f0e4" id="metaThemeColor">
+<meta name="theme-color" content="#F8F9FA" id="metaThemeColor">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Self-Hosted &amp; Utility Tools Hub — Lightweight picks for low-power home servers">
 <meta property="og:description" content="Run 8 self-hosted Docker tools in ~377 MiB idle on a 4 GB N100 NAS. Measured footprints, savings calculator, Docker Compose generator &amp; zero-port Tailscale guides.">
@@ -80,8 +80,8 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Press+Start+2P&family=VT323&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=24">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=25">
 <script src="analytics.js?v=23" defer></script>
 </head>
 <body>
@@ -94,15 +94,15 @@
     <a class="logo" href="#top">
       <img class="logo-mark" src="icon-192.png" alt="" width="38" height="38">
       <span class="logo-text">
-        <span class="logo-name">Self-Hosted Hub</span>
-        <span class="logo-sub">Utility Tools · Curated</span>
+        <span class="logo-name">naspicks</span>
+        <span class="logo-sub">Self-Hosted &amp; Utility Tools</span>
       </span>
     </a>
 
     <nav class="nav-links" aria-label="Primary">
-      <a href="#lab" data-section="lab" data-i18n="n_lab">Benchmark</a>
-      <a href="#picks" data-section="picks" data-i18n="n_picks">Picks</a>
+      <a href="#picks" data-section="picks" data-i18n="n_picks">Tools</a>
       <a href="#guides-cluster" data-section="guides-cluster" data-i18n="n_guides">Guides</a>
+      <a href="#ai" data-section="ai" data-i18n="n_ai">AI</a>
       <a href="#packs" data-section="packs" data-i18n="n_packs">Setup Packs</a>
       <a href="#faq" data-section="faq" data-i18n="n_faq">FAQ</a>
     </nav>
@@ -137,6 +137,8 @@
 <main id="top">
   <!-- 首屏 HERO：非对称编辑排印 × 活体像素 N100 卡带展柜 -->
   <div class="hero">
+    <canvas id="heroParticles" aria-hidden="true"></canvas>
+    <button class="particle-pause" id="particlePause" type="button" aria-pressed="false" data-i18n="fx_pause">Pause motion</button>
     <div class="container">
       <div class="hero-grid">
         <div class="hero-copy">
@@ -144,8 +146,12 @@
             <span class="px-led pulse" aria-hidden="true"></span>
             <span data-i18n="h_badge">Tested on low-power NAS hardware — N100-class, 4–8 GB RAM · Verified 2026-12</span>
           </div>
-          <h1><span data-i18n="h_t1">Self-hosted tools that</span> <em data-i18n="h_t2">earn their RAM.</em></h1>
+          <h1><span data-i18n="h_t1">Low-memory self-hosted tools,</span> <em data-i18n="h_t2">measured on real hardware.</em></h1>
           <p class="hero-lead" data-i18n="h_lead">A short, tested list for home servers and everyday utilities — not a directory of everything. Every pick is chosen for low idle use, a clear job, and one honest pitfall, so you can run more on modest hardware without babysitting it.</p>
+          <form class="hero-search" id="heroSearchForm" role="search">
+            <input id="heroSearch" type="search" autocomplete="off" data-i18n-ph="hero_search_ph" placeholder="Describe what you need — e.g. photo backup, passwords, RSS…" aria-label="Search tools">
+            <button class="btn btn-primary" type="submit" data-i18n="hero_search_btn">Search</button>
+          </form>
 
           <!-- 首屏 3 秒价值冲击对比条 -->
           <div class="hero-proof" aria-label="Measured RAM comparison">
@@ -311,202 +317,6 @@
   </div>
 
   <!-- 撞色深黑硬件实验室带：实测内存对决 + 年度云订阅省钱计算器 -->
-  <section id="lab" class="lab-band">
-    <div class="container">
-      <div class="sec-head reveal">
-        <div>
-          <div class="kicker" data-i18n="lab_kick">Why lightweight wins</div>
-          <h2 data-i18n="lab_title">Keep your 4 GB box. Cancel the subscriptions.</h2>
-          <p data-i18n="lab_desc">Heavy all-in-one stacks force hardware upgrades before you even finish setup. Compare real idle footprints and see what you save every year by running these picks locally.</p>
-        </div>
-      </div>
-
-      <div class="lab-bento">
-        <!-- 左卡：实测内存对决示波器 -->
-        <div class="lab-card reveal reveal-d1">
-          <div class="px-chrome">
-            <div class="px-chrome-left">
-              <span class="px-led pulse" aria-hidden="true"></span>
-              <span class="px-chrome-title" data-i18n="lab_b_head">RAM BENCHMARK // IDLE RSS</span>
-            </div>
-            <span class="px-chrome-meta">N100 · 4 GB</span>
-          </div>
-          <div class="lab-card-body">
-            <div class="bench-group">
-              <div class="bench-item">
-                <div class="bench-head">
-                  <strong data-i18n="lab_b1_t">Heavy All-in-One Stack</strong>
-                  <span class="bench-num">~2,480 MiB</span>
-                </div>
-                <div class="bench-bar"><div class="bench-bar-fill" style="width:92%"></div></div>
-                <div class="bench-sub" data-i18n="lab_b1_d">Nextcloud + Plex + Portainer + Official Bitwarden + MariaDB/Redis — leaves almost zero headroom on 4 GB RAM.</div>
-              </div>
-
-              <div class="bench-item winner">
-                <div class="bench-head">
-                  <strong data-i18n="lab_b2_t">Self-Hosted Hub Curated Stack</strong>
-                  <span class="bench-num">~377 MiB</span>
-                </div>
-                <div class="bench-bar"><div class="bench-bar-fill" style="width:15%"></div></div>
-                <div class="bench-sub" data-i18n="lab_b2_d">Vaultwarden (7 MB) + Navidrome (25 MiB) + FileBrowser (33 MiB) + Scrutiny (66 MiB) + Kavita (246 MiB) + Backrest, FreshRSS, Glance &amp; rtk CLI.</div>
-              </div>
-            </div>
-
-            <div class="bench-delta">
-              <strong data-i18n="lab_delta">SAVES ~2.1 GB IDLE RAM</strong>
-              <a href="guides/lightweight-self-hosted-vs-heavy-stacks/" data-track="guide_click" data-placement="lab_benchmark" data-i18n="lab_read_cmp">Read full RAM &amp; cost breakdown →</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- 右卡：交互式年度云订阅省钱计算器 -->
-        <div class="lab-card reveal reveal-d2">
-          <div class="px-chrome">
-            <div class="px-chrome-left">
-              <span class="px-led amber pulse" aria-hidden="true"></span>
-              <span class="px-chrome-title" data-i18n="lab_s_head">CLOUD SAVINGS CALCULATOR</span>
-            </div>
-            <span class="px-chrome-meta" data-i18n="lab_s_hint">TOGGLE SERVICES</span>
-          </div>
-          <div class="lab-card-body">
-            <div class="savings-grid" id="savingsGrid">
-              <button class="sav-chip" type="button" data-slug="vaultwarden" data-cost="36" data-mb="7" aria-pressed="true">
-                <span class="sav-chip-left">
-                  <span class="sav-chip-name">1Password / Bitwarden</span>
-                  <span class="sav-chip-sub">→ Vaultwarden · 7 MB</span>
-                </span>
-                <span class="sav-chip-price">$36/yr</span>
-              </button>
-
-              <button class="sav-chip" type="button" data-slug="navidrome" data-cost="132" data-mb="25" aria-pressed="true">
-                <span class="sav-chip-left">
-                  <span class="sav-chip-name">Spotify / Apple Music</span>
-                  <span class="sav-chip-sub">→ Navidrome · 25 MiB</span>
-                </span>
-                <span class="sav-chip-price">$132/yr</span>
-              </button>
-
-              <button class="sav-chip" type="button" data-slug="filebrowser-quantum" data-cost="120" data-mb="33" aria-pressed="true">
-                <span class="sav-chip-left">
-                  <span class="sav-chip-name">Dropbox / Cloud Drive</span>
-                  <span class="sav-chip-sub">→ FileBrowser · 33 MiB</span>
-                </span>
-                <span class="sav-chip-price">$120/yr</span>
-              </button>
-
-              <button class="sav-chip" type="button" data-slug="freshrss" data-cost="72" data-mb="0" aria-pressed="true">
-                <span class="sav-chip-left">
-                  <span class="sav-chip-name">Feedly / Inoreader Pro</span>
-                  <span class="sav-chip-sub">→ FreshRSS · Modest</span>
-                </span>
-                <span class="sav-chip-price">$72/yr</span>
-              </button>
-
-              <button class="sav-chip" type="button" data-slug="kavita" data-cost="144" data-mb="246" aria-pressed="false">
-                <span class="sav-chip-left">
-                  <span class="sav-chip-name">Kindle / Comic Sub</span>
-                  <span class="sav-chip-sub">→ Kavita · 246 MiB</span>
-                </span>
-                <span class="sav-chip-price">$144/yr</span>
-              </button>
-
-              <button class="sav-chip" type="button" data-slug="backrest" data-cost="60" data-mb="0" aria-pressed="false">
-                <span class="sav-chip-left">
-                  <span class="sav-chip-name">Paid Cloud Backup UI</span>
-                  <span class="sav-chip-sub">→ Backrest · Scheduled</span>
-                </span>
-                <span class="sav-chip-price">$60/yr</span>
-              </button>
-            </div>
-
-            <div class="savings-result">
-              <div class="savings-numbers">
-                <span class="savings-big" id="savingsTotal">$360 / yr</span>
-                <span class="savings-meta" id="savingsRamNote">Requires only ~65 MiB idle RAM on your N100 box</span>
-              </div>
-              <div class="savings-cta-col">
-                <a class="btn btn-primary btn-sm" href="https://maxventure272.gumroad.com/l/rlvdua" target="_blank" rel="noopener noreferrer" data-track="gumroad_cta_click" data-placement="savings_calc" data-i18n="lab_cta">Get $9 Ready Stack →</a>
-                <span class="savings-roi" id="savingsRoi">Pays for itself in 9 days</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 四大分类矩阵 -->
-  <section id="categories" class="cat-section">
-    <div class="container">
-      <div class="sec-head reveal">
-        <div>
-          <div class="kicker" data-i18n="c_kick">Browse by job</div>
-          <h2 data-i18n="c_title">Four categories. Nothing else.</h2>
-          <p data-i18n="c_desc">Filter the list below, or jump straight to a group. If a tool doesn’t fit one of these jobs cleanly, it doesn’t make the hub.</p>
-        </div>
-      </div>
-
-      <div class="cat-grid">
-        <button class="cat-card reveal" type="button" data-filter="backup">
-          <div class="cat-card-head">
-            <span class="cat-icon-box" aria-hidden="true">
-              <svg class="px-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-                <path d="M5 2h6v2h1v3h1v7H3V7h1V4h1V2zm1 2v3h4V4H6zm1 5h2v3H7V9z"/>
-              </svg>
-            </span>
-            <span class="cat-num">01</span>
-          </div>
-          <h3 data-i18n="f_backup">Self-Hosted &amp; Backup</h3>
-          <p data-i18n="cc_backup_d">Passwords, backups, and drive health — the services you’d notice first if they stopped.</p>
-          <span class="count"><span data-i18n="cc_count">3 picks →</span></span>
-        </button>
-
-        <button class="cat-card reveal reveal-d1" type="button" data-filter="media">
-          <div class="cat-card-head">
-            <span class="cat-icon-box" aria-hidden="true">
-              <svg class="px-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-                <path d="M2 3h5l2 2h5v8H2V3zm2 4v4h8V7H4zm3 1h3v2H7V8z"/>
-              </svg>
-            </span>
-            <span class="cat-num">02</span>
-          </div>
-          <h3 data-i18n="cc_media_t">File &amp; Media Utilities</h3>
-          <p data-i18n="cc_media_d">Browse and play what you already own, with thumbnails and libraries that stay fast on small boxes.</p>
-          <span class="count"><span data-i18n="cc_count">3 picks →</span></span>
-        </button>
-
-        <button class="cat-card reveal reveal-d2" type="button" data-filter="productivity">
-          <div class="cat-card-head">
-            <span class="cat-icon-box" aria-hidden="true">
-              <svg class="px-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-                <path d="M2 2h12v12H2V2zm2 3v2h2v2H4v2h4V9h2V7H8V5H4zm5 5h3v1H9v-1z"/>
-              </svg>
-            </span>
-            <span class="cat-num">03</span>
-          </div>
-          <h3 data-i18n="cc_prod_t">Productivity &amp; Desktop Tools</h3>
-          <p data-i18n="cc_prod_d">Feeds, a calm start page, and a CLI helper — daily tools with near-zero resident cost.</p>
-          <span class="count"><span data-i18n="cc_count">3 picks →</span></span>
-        </button>
-
-        <button class="cat-card reveal reveal-d3" type="button" data-filter="guides">
-          <div class="cat-card-head">
-            <span class="cat-icon-box" aria-hidden="true">
-              <svg class="px-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-                <path d="M3 2h8l2 2v10H3V2zm2 2v8h6V5h-2V4H5zm1 3h4v1H6V7zm0 2h4v1H6V9z"/>
-              </svg>
-            </span>
-            <span class="cat-num">04</span>
-          </div>
-          <h3 data-i18n="cc_guides_t">Setup Guides &amp; Checklists</h3>
-          <p data-i18n="cc_guides_d">Copy-ready compose patterns, private remote access, and a restore drill you can actually finish.</p>
-          <span class="count"><span data-i18n="cc_count_g">3 guides →</span></span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 精选清单 & 交互式内存预算控制台（支持网格/规格表双视图） -->
   <section id="picks" class="picks-section">
     <div class="container">
       <div class="sec-head">
@@ -675,7 +485,7 @@
         </article>
 
         <!-- 3 Scrutiny -->
-        <article class="card" data-cat="backup" data-slug="scrutiny" data-ram-mb="66" data-limit="512m" data-docker="true">
+        <article class="card" data-cat="backup" data-slug="scrutiny" data-tags="disk-health,smart,monitoring" data-ram-mb="66" data-limit="512m" data-docker="true">
           <div class="card-bar">
             <span class="card-cat-chip">03 · Monitoring</span>
             <span class="ram-badge mid">66 MiB</span>
@@ -845,7 +655,7 @@
         </article>
 
         <!-- 8 Glance -->
-        <article class="card" data-cat="productivity" data-slug="glance" data-ram-mb="0" data-limit="128m" data-docker="true">
+        <article class="card" data-cat="productivity" data-slug="glance" data-tags="dashboard,start-page" data-ram-mb="0" data-limit="128m" data-docker="true">
           <div class="card-bar">
             <span class="card-cat-chip">08 · Dashboard</span>
             <span class="ram-badge" data-i18n="bdg_tiny">Tiny Binary</span>
@@ -879,7 +689,7 @@
         </article>
 
         <!-- 9 rtk -->
-        <article class="card" data-cat="productivity" data-slug="rtk" data-ram-mb="0" data-limit="Host CLI" data-docker="false">
+        <article class="card" data-cat="productivity" data-slug="rtk" data-tags="cli,ai-agents,tokens" data-ram-mb="0" data-limit="Host CLI" data-docker="false">
           <div class="card-bar">
             <span class="card-cat-chip">09 · CLI · Non-container</span>
             <span class="ram-badge" data-i18n="bdg_zero">0 MB Idle</span>
@@ -1012,6 +822,231 @@
 
       <div class="result-bar">
         <p class="result-line" id="resultLine" aria-live="polite">Showing 12 of 12 picks</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="categories" class="cat-section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker" data-i18n="c_kick">Browse by job</div>
+          <h2 data-i18n="c_title">Four categories. Nothing else.</h2>
+          <p data-i18n="c_desc">Filter the list below, or jump straight to a group. If a tool doesn’t fit one of these jobs cleanly, it doesn’t make the hub.</p>
+        </div>
+      </div>
+
+      <div class="cat-grid">
+        <button class="cat-card reveal" type="button" data-filter="backup">
+          <div class="cat-card-head">
+            <span class="cat-icon-box" aria-hidden="true">
+              <svg class="px-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M5 2h6v2h1v3h1v7H3V7h1V4h1V2zm1 2v3h4V4H6zm1 5h2v3H7V9z"/>
+              </svg>
+            </span>
+            <span class="cat-num">01</span>
+          </div>
+          <h3 data-i18n="f_backup">Self-Hosted &amp; Backup</h3>
+          <p data-i18n="cc_backup_d">Passwords, backups, and drive health — the services you’d notice first if they stopped.</p>
+          <span class="count"><span data-i18n="cc_count">3 picks →</span></span>
+        </button>
+
+        <button class="cat-card reveal reveal-d1" type="button" data-filter="media">
+          <div class="cat-card-head">
+            <span class="cat-icon-box" aria-hidden="true">
+              <svg class="px-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M2 3h5l2 2h5v8H2V3zm2 4v4h8V7H4zm3 1h3v2H7V8z"/>
+              </svg>
+            </span>
+            <span class="cat-num">02</span>
+          </div>
+          <h3 data-i18n="cc_media_t">File &amp; Media Utilities</h3>
+          <p data-i18n="cc_media_d">Browse and play what you already own, with thumbnails and libraries that stay fast on small boxes.</p>
+          <span class="count"><span data-i18n="cc_count">3 picks →</span></span>
+        </button>
+
+        <button class="cat-card reveal reveal-d2" type="button" data-filter="productivity">
+          <div class="cat-card-head">
+            <span class="cat-icon-box" aria-hidden="true">
+              <svg class="px-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M2 2h12v12H2V2zm2 3v2h2v2H4v2h4V9h2V7H8V5H4zm5 5h3v1H9v-1z"/>
+              </svg>
+            </span>
+            <span class="cat-num">03</span>
+          </div>
+          <h3 data-i18n="cc_prod_t">Productivity &amp; Desktop Tools</h3>
+          <p data-i18n="cc_prod_d">Feeds, a calm start page, and a CLI helper — daily tools with near-zero resident cost.</p>
+          <span class="count"><span data-i18n="cc_count">3 picks →</span></span>
+        </button>
+
+        <button class="cat-card reveal reveal-d3" type="button" data-filter="guides">
+          <div class="cat-card-head">
+            <span class="cat-icon-box" aria-hidden="true">
+              <svg class="px-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M3 2h8l2 2v10H3V2zm2 2v8h6V5h-2V4H5zm1 3h4v1H6V7zm0 2h4v1H6V9z"/>
+              </svg>
+            </span>
+            <span class="cat-num">04</span>
+          </div>
+          <h3 data-i18n="cc_guides_t">Setup Guides &amp; Checklists</h3>
+          <p data-i18n="cc_guides_d">Copy-ready compose patterns, private remote access, and a restore drill you can actually finish.</p>
+          <span class="count"><span data-i18n="cc_count_g">3 guides →</span></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="ai" class="ai-section">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker" data-i18n="ai_kick">AI on small hardware</div>
+        <h2 data-i18n="ai_title">AI that fits a low-power NAS</h2>
+        <p data-i18n="ai_desc">No GPU required: the AI-adjacent picks here are the ones that already run on N100-class boxes — agent tooling, feeds for AI news, and a calm dashboard to watch it all.</p>
+      </div>
+      <div class="ai-grid">
+        <div class="ai-card">
+          <span class="ai-badge" data-i18n="ai_badge">AI-generated summary</span>
+          <h3>rtk — token-saver for AI agents</h3>
+          <p data-i18n="ai_c1">A 4 MB on-demand CLI that compresses verbose command output before it reaches your AI agent — measured ~71% fewer output tokens, zero resident RAM.</p>
+          <a class="btn btn-secondary btn-sm" href="#picks" data-i18n="ai_view">See the pick ↓</a>
+        </div>
+        <div class="ai-card">
+          <span class="ai-badge" data-i18n="ai_badge">AI-generated summary</span>
+          <h3 data-i18n="ai_c2_t">FreshRSS — your AI news intake</h3>
+          <p data-i18n="ai_c2">Self-hosted RSS with modest refresh intervals: feed your AI reading habit without another cloud subscription or a heavy stack.</p>
+          <a class="btn btn-secondary btn-sm" href="#picks" data-i18n="ai_view">See the pick ↓</a>
+        </div>
+        <div class="ai-card">
+          <span class="ai-badge" data-i18n="ai_badge">AI-generated summary</span>
+          <h3 data-i18n="ai_c3_t">Glance — one calm dashboard</h3>
+          <p data-i18n="ai_c3">A single-binary start page (one YAML, no database) to watch services, feeds and links — the control panel for everything above.</p>
+          <a class="btn btn-secondary btn-sm" href="#picks" data-i18n="ai_view">See the pick ↓</a>
+        </div>
+      </div>
+      <p class="ai-note" data-i18n="ai_note">AI-generated summaries above; every RAM figure on this site is measured on real N100-class hardware.</p>
+    </div>
+  </section>
+
+  <section id="lab" class="lab-band">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker" data-i18n="lab_kick">Why lightweight wins</div>
+          <h2 data-i18n="lab_title">Keep your 4 GB box. Cancel the subscriptions.</h2>
+          <p data-i18n="lab_desc">Heavy all-in-one stacks force hardware upgrades before you even finish setup. Compare real idle footprints and see what you save every year by running these picks locally.</p>
+        </div>
+      </div>
+
+      <div class="lab-bento">
+        <!-- 左卡：实测内存对决示波器 -->
+        <div class="lab-card reveal reveal-d1">
+          <div class="px-chrome">
+            <div class="px-chrome-left">
+              <span class="px-led pulse" aria-hidden="true"></span>
+              <span class="px-chrome-title" data-i18n="lab_b_head">RAM BENCHMARK // IDLE RSS</span>
+            </div>
+            <span class="px-chrome-meta">N100 · 4 GB</span>
+          </div>
+          <div class="lab-card-body">
+            <div class="bench-group">
+              <div class="bench-item">
+                <div class="bench-head">
+                  <strong data-i18n="lab_b1_t">Heavy All-in-One Stack</strong>
+                  <span class="bench-num">~2,480 MiB</span>
+                </div>
+                <div class="bench-bar"><div class="bench-bar-fill" style="width:92%"></div></div>
+                <div class="bench-sub" data-i18n="lab_b1_d">Nextcloud + Plex + Portainer + Official Bitwarden + MariaDB/Redis — leaves almost zero headroom on 4 GB RAM.</div>
+              </div>
+
+              <div class="bench-item winner">
+                <div class="bench-head">
+                  <strong data-i18n="lab_b2_t">Self-Hosted Hub Curated Stack</strong>
+                  <span class="bench-num">~377 MiB</span>
+                </div>
+                <div class="bench-bar"><div class="bench-bar-fill" style="width:15%"></div></div>
+                <div class="bench-sub" data-i18n="lab_b2_d">Vaultwarden (7 MB) + Navidrome (25 MiB) + FileBrowser (33 MiB) + Scrutiny (66 MiB) + Kavita (246 MiB) + Backrest, FreshRSS, Glance &amp; rtk CLI.</div>
+              </div>
+            </div>
+
+            <div class="bench-delta">
+              <strong data-i18n="lab_delta">SAVES ~2.1 GB IDLE RAM</strong>
+              <a href="guides/lightweight-self-hosted-vs-heavy-stacks/" data-track="guide_click" data-placement="lab_benchmark" data-i18n="lab_read_cmp">Read full RAM &amp; cost breakdown →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右卡：交互式年度云订阅省钱计算器 -->
+        <div class="lab-card reveal reveal-d2">
+          <div class="px-chrome">
+            <div class="px-chrome-left">
+              <span class="px-led amber pulse" aria-hidden="true"></span>
+              <span class="px-chrome-title" data-i18n="lab_s_head">CLOUD SAVINGS CALCULATOR</span>
+            </div>
+            <span class="px-chrome-meta" data-i18n="lab_s_hint">TOGGLE SERVICES</span>
+          </div>
+          <div class="lab-card-body">
+            <div class="savings-grid" id="savingsGrid">
+              <button class="sav-chip" type="button" data-slug="vaultwarden" data-tags="passwords,security,bitwarden" data-cost="36" data-mb="7" aria-pressed="true">
+                <span class="sav-chip-left">
+                  <span class="sav-chip-name">1Password / Bitwarden</span>
+                  <span class="sav-chip-sub">→ Vaultwarden · 7 MB</span>
+                </span>
+                <span class="sav-chip-price">$36/yr</span>
+              </button>
+
+              <button class="sav-chip" type="button" data-slug="navidrome" data-tags="music,streaming,library" data-cost="132" data-mb="25" aria-pressed="true">
+                <span class="sav-chip-left">
+                  <span class="sav-chip-name">Spotify / Apple Music</span>
+                  <span class="sav-chip-sub">→ Navidrome · 25 MiB</span>
+                </span>
+                <span class="sav-chip-price">$132/yr</span>
+              </button>
+
+              <button class="sav-chip" type="button" data-slug="filebrowser-quantum" data-tags="files,video-thumbnails,browse" data-cost="120" data-mb="33" aria-pressed="true">
+                <span class="sav-chip-left">
+                  <span class="sav-chip-name">Dropbox / Cloud Drive</span>
+                  <span class="sav-chip-sub">→ FileBrowser · 33 MiB</span>
+                </span>
+                <span class="sav-chip-price">$120/yr</span>
+              </button>
+
+              <button class="sav-chip" type="button" data-slug="freshrss" data-tags="rss,feeds,news" data-cost="72" data-mb="0" aria-pressed="true">
+                <span class="sav-chip-left">
+                  <span class="sav-chip-name">Feedly / Inoreader Pro</span>
+                  <span class="sav-chip-sub">→ FreshRSS · Modest</span>
+                </span>
+                <span class="sav-chip-price">$72/yr</span>
+              </button>
+
+              <button class="sav-chip" type="button" data-slug="kavita" data-tags="books,comics,reading" data-cost="144" data-mb="246" aria-pressed="false">
+                <span class="sav-chip-left">
+                  <span class="sav-chip-name">Kindle / Comic Sub</span>
+                  <span class="sav-chip-sub">→ Kavita · 246 MiB</span>
+                </span>
+                <span class="sav-chip-price">$144/yr</span>
+              </button>
+
+              <button class="sav-chip" type="button" data-slug="backrest" data-tags="backup,restic,snapshots" data-cost="60" data-mb="0" aria-pressed="false">
+                <span class="sav-chip-left">
+                  <span class="sav-chip-name">Paid Cloud Backup UI</span>
+                  <span class="sav-chip-sub">→ Backrest · Scheduled</span>
+                </span>
+                <span class="sav-chip-price">$60/yr</span>
+              </button>
+            </div>
+
+            <div class="savings-result">
+              <div class="savings-numbers">
+                <span class="savings-big" id="savingsTotal">$360 / yr</span>
+                <span class="savings-meta" id="savingsRamNote">Requires only ~65 MiB idle RAM on your N100 box</span>
+              </div>
+              <div class="savings-cta-col">
+                <a class="btn btn-primary btn-sm" href="https://maxventure272.gumroad.com/l/rlvdua" target="_blank" rel="noopener noreferrer" data-track="gumroad_cta_click" data-placement="savings_calc" data-i18n="lab_cta">Get $9 Ready Stack →</a>
+                <span class="savings-roi" id="savingsRoi">Pays for itself in 9 days</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1281,6 +1316,12 @@
       </div>
     </div>
   </footer>
+
+  <div class="stack-bar" id="stackBar" role="region" aria-label="Selected stack">
+    <span class="stack-info" id="stackInfo"></span>
+    <button class="btn btn-primary btn-sm" id="stackGen" type="button" data-i18n="stack_gen">Generate docker-compose.yml</button>
+    <a class="btn btn-secondary btn-sm" href="https://maxventure272.gumroad.com/l/rlvdua" target="_blank" rel="noopener noreferrer" data-track="gumroad_cta_click" data-placement="stack_bar" data-i18n="stack_pack">Get the full $9 pack →</a>
+  </div>
 </main>
 
 <!-- 配置包 / YAML 预览弹窗 -->
@@ -1311,7 +1352,7 @@
 </button>
 <div class="px-toast" id="pxToast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=18" defer></script>
+<script src="app.js?v=19" defer></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>

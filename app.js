@@ -403,6 +403,20 @@
   var modalFilename = "docker-compose.yml";
   var toastTimer = null;
 
+
+  /* naspicks 改版新增文案（2026-12-06）：合并进 I18N，覆盖旧 h_t1/h_t2 */
+  var I18N_EXTRA = {
+    en: { h_t1: "Low-memory self-hosted tools,", h_t2: "measured on real hardware.", n_ai: "AI", fx_pause: "Pause motion", fx_resume: "Resume motion", hero_search_ph: "Describe what you need — e.g. photo backup, passwords, RSS…", hero_search_btn: "Search", ai_kick: "AI on small hardware", ai_title: "AI that fits a low-power NAS", ai_desc: "No GPU required: the AI-adjacent picks here are the ones that already run on N100-class boxes — agent tooling, feeds for AI news, and a calm dashboard to watch it all.", ai_badge: "AI-generated summary", ai_c1: "A 4 MB on-demand CLI that compresses verbose command output before it reaches your AI agent — measured ~71% fewer output tokens, zero resident RAM.", ai_c2_t: "FreshRSS — your AI news intake", ai_c2: "Self-hosted RSS with modest refresh intervals: feed your AI reading habit without another cloud subscription or a heavy stack.", ai_c3_t: "Glance — one calm dashboard", ai_c3: "A single-binary start page (one YAML, no database) to watch services, feeds and links — the control panel for everything above.", ai_view: "See the pick ↓", ai_note: "AI-generated summaries above; every RAM figure on this site is measured on real N100-class hardware.", stack_gen: "Generate docker-compose.yml", stack_pack: "Get the full $9 pack →", stack_info: "<strong>{n}</strong> selected · ~<strong>{mb} MiB</strong> idle" },
+    zh: { h_t1: "低内存自托管工具，", h_t2: "真机实测。", n_ai: "AI", fx_pause: "暂停动效", fx_resume: "恢复动效", hero_search_ph: "描述你的需求 — 如照片备份、密码、RSS…", hero_search_btn: "搜索", ai_kick: "小硬件上的 AI", ai_title: "跑得动弱 NAS 的 AI", ai_desc: "不需要显卡：这里的 AI 相关精选都是已经能在 N100 级小盒子上跑的——Agent 工具、AI 资讯订阅，和一个安静的仪表盘。", ai_badge: "AI 生成摘要", ai_c1: "4 MB 按需 CLI，在冗长命令输出到达你的 AI Agent 之前先压缩——实测输出 token 减少约 71%，零常驻内存。", ai_c2_t: "FreshRSS — 你的 AI 资讯入口", ai_c2: "自托管 RSS，刷新间隔克制：喂饱你的 AI 阅读习惯，不用再订一个云服务，也不用重型全家桶。", ai_c3_t: "Glance — 一个安静的仪表盘", ai_c3: "单二进制起始页（一个 YAML，无数据库），看服务、订阅和链接——上面这一切的控制面板。", ai_view: "看这个精选 ↓", ai_note: "以上为 AI 生成摘要；本站每个内存数字都是 N100 级真机实测。", stack_gen: "生成 docker-compose.yml", stack_pack: "获取完整 $9 包 →", stack_info: "已选 <strong>{n}</strong> 项 · 空闲约 <strong>{mb} MiB</strong>" },
+    es: { h_t1: "Herramientas autohospedadas de baja memoria,", h_t2: "medidas en hardware real.", n_ai: "IA", fx_pause: "Pausar movimiento", fx_resume: "Reanudar movimiento", hero_search_ph: "Describe lo que necesitas — p. ej. fotos, contraseñas, RSS…", hero_search_btn: "Buscar", ai_kick: "IA en hardware pequeño", ai_title: "IA que cabe en un NAS modesto", ai_desc: "Sin GPU: las selecciones de IA aquí ya funcionan en equipos clase N100: herramientas para agentes, feeds de noticias de IA y un panel tranquilo.", ai_badge: "Resumen generado por IA", ai_c1: "Una CLI de 4 MB bajo demanda que comprime la salida verbosa antes de que llegue a tu agente de IA: ~71 % menos tokens, cero RAM residente.", ai_c2_t: "FreshRSS — tu entrada de noticias de IA", ai_c2: "RSS autohospedado con refrescos moderados: alimenta tu lectura de IA sin otra suscripción en la nube.", ai_c3_t: "Glance — un panel tranquilo", ai_c3: "Página de inicio de un solo binario (un YAML, sin base de datos) para vigilar servicios, feeds y enlaces.", ai_view: "Ver la selección ↓", ai_note: "Resúmenes generados por IA; cada cifra de RAM está medida en hardware real clase N100.", stack_gen: "Generar docker-compose.yml", stack_pack: "Obtener el pack completo ($9) →", stack_info: "<strong>{n}</strong> seleccionados · ~<strong>{mb} MiB</strong> en reposo" },
+    pt: { h_t1: "Ferramentas autohospedadas de baixa memória,", h_t2: "medidas em hardware real.", n_ai: "IA", fx_pause: "Pausar movimento", fx_resume: "Retomar movimento", hero_search_ph: "Descreva o que precisa — ex.: fotos, senhas, RSS…", hero_search_btn: "Buscar", ai_kick: "IA em hardware pequeno", ai_title: "IA que cabe num NAS modesto", ai_desc: "Sem GPU: as escolhas de IA aqui já rodam em caixas classe N100 — ferramentas para agentes, feeds de notícias de IA e um painel calmo.", ai_badge: "Resumo gerado por IA", ai_c1: "CLI de 4 MB sob demanda que comprime a saída verbosa antes de chegar ao seu agente de IA — ~71% menos tokens, zero RAM residente.", ai_c2_t: "FreshRSS — sua entrada de notícias de IA", ai_c2: "RSS autohospedado com atualizações moderadas: alimente sua leitura de IA sem outra assinatura na nuvem.", ai_c3_t: "Glance — um painel calmo", ai_c3: "Página inicial de binário único (um YAML, sem banco de dados) para acompanhar serviços, feeds e links.", ai_view: "Ver a escolha ↓", ai_note: "Resumos gerados por IA; cada número de RAM foi medido em hardware real classe N100.", stack_gen: "Gerar docker-compose.yml", stack_pack: "Obter o pack completo ($9) →", stack_info: "<strong>{n}</strong> selecionados · ~<strong>{mb} MiB</strong> em repouso" },
+    de: { h_t1: "Speichersparende Self-Hosted-Tools,", h_t2: "auf echter Hardware gemessen.", n_ai: "KI", fx_pause: "Bewegung pausieren", fx_resume: "Bewegung fortsetzen", hero_search_ph: "Beschreibe, was du brauchst — z. B. Fotos, Passwörter, RSS…", hero_search_btn: "Suchen", ai_kick: "KI auf kleiner Hardware", ai_title: "KI, die auf ein schwaches NAS passt", ai_desc: "Keine GPU nötig: Die KI-nahen Picks hier laufen bereits auf N100-Boxen — Agenten-Tools, Feeds für KI-News und ein ruhiges Dashboard.", ai_badge: "KI-generierte Zusammenfassung", ai_c1: "Eine 4-MB-CLI auf Abruf, die ausführliche Befehlsausgaben komprimiert, bevor sie deinen KI-Agenten erreichen — ~71 % weniger Tokens, null residenter RAM.", ai_c2_t: "FreshRSS — dein KI-News-Eingang", ai_c2: "Self-Hosted RSS mit moderaten Intervallen: KI-Lektüre ohne weiteres Cloud-Abo und ohne schweren Stack.", ai_c3_t: "Glance — ein ruhiges Dashboard", ai_c3: "Startseite als einzelnes Binary (ein YAML, keine Datenbank) für Dienste, Feeds und Links.", ai_view: "Pick ansehen ↓", ai_note: "KI-generierte Zusammenfassungen; jede RAM-Angabe wurde auf echter N100-Hardware gemessen.", stack_gen: "docker-compose.yml erzeugen", stack_pack: "Komplettes Paket holen ($9) →", stack_info: "<strong>{n}</strong> ausgewählt · ~<strong>{mb} MiB</strong> im Leerlauf" },
+    ja: { h_t1: "低メモリのセルフホストツール、", h_t2: "実機で実測。", n_ai: "AI", fx_pause: "動きを止める", fx_resume: "動きを再開", hero_search_ph: "必要なものを入力 — 例：写真バックアップ、パスワード、RSS…", hero_search_btn: "検索", ai_kick: "小さなハードウェアの AI", ai_title: "弱い NAS でも動く AI", ai_desc: "GPU 不要：ここにある AI 関連ピックは N100 クラスのボックスで既に動くものだけ——エージェント用ツール、AI ニュースのフィード、静かなダッシュボード。", ai_badge: "AI 生成の要約", ai_c1: "冗長なコマンド出力が AI エージェントに届く前に圧縮する 4 MB のオンデマンド CLI——出力トークン約 71% 削減を実測、常駐 RAM ゼロ。", ai_c2_t: "FreshRSS — AI ニュースの入口", ai_c2: "控えめな更新間隔のセルフホスト RSS。クラウドの追加契約なしに AI の読み物を供給します。", ai_c3_t: "Glance — 静かなダッシュボード", ai_c3: "単一バイナリのスタートページ（YAML ひとつ、データベースなし）でサービス、フィード、リンクを見守ります。", ai_view: "ピックを見る ↓", ai_note: "以上は AI 生成の要約です。本サイトの RAM 数値はすべて N100 クラスの実機で実測しています。", stack_gen: "docker-compose.yml を生成", stack_pack: "完全版パックを入手 ($9) →", stack_info: "<strong>{n}</strong> 件選択 · アイドル約 <strong>{mb} MiB</strong>" }
+  };
+  Object.keys(I18N_EXTRA).forEach(function (lang) {
+    if (I18N[lang]) Object.assign(I18N[lang], I18N_EXTRA[lang]);
+  });
+
   function tr(key) {
     var d = I18N[currentLang] || {};
     if (d[key]) return d[key];
@@ -664,6 +678,7 @@
       }
     }
 
+    updateStackBar(totalMb);
     if (ramLed) {
       ramLed.className = "px-led";
       if (selectedSlugs.size > 0) {
@@ -815,7 +830,7 @@
         if (COMPOSE_SNIPPETS[slug]) blocks.push(COMPOSE_SNIPPETS[slug]);
       });
       var content = blocks.length
-        ? "# Self-Hosted Hub — Generated docker-compose.yml (" + blocks.length + " services)\n# All bindings default to 127.0.0.1; expose via Tailscale Serve or HTTPS proxy.\n\nservices:\n" + blocks.join("\n\n") + "\n"
+        ? "# naspicks — Generated docker-compose.yml (" + blocks.length + " services)\n# Starter template: adjust the volumes paths to your own disk layout before first boot.\n# All bindings default to 127.0.0.1; expose via Tailscale Serve or HTTPS proxy.\n\nservices:\n" + blocks.join("\n\n") + "\n"
         : (tr("compose_empty") || "# Please select at least one Docker service card above first.");
       openModal(
         blocks.length ? "docker-compose.yml (" + blocks.length + " services)" : "docker-compose.yml",
@@ -1257,4 +1272,166 @@
 
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  /* ==========================================================================
+     11. naspicks 改版：粒子首屏 + Hero 搜索 + 场景标签 + 底部套餐条
+     ========================================================================== */
+  /* 场景标签：从 data-tags 渲染到卡片底部 */
+  cards.forEach(function (card) {
+    var tags = (card.getAttribute("data-tags") || "").split(",").map(function (t) { return t.trim(); }).filter(Boolean);
+    if (!tags.length) return;
+    var foot = card.querySelector(".card-body");
+    if (!foot) return;
+    var row = document.createElement("div");
+    row.className = "scenario-tags";
+    tags.forEach(function (t) {
+      var chip = document.createElement("span");
+      chip.className = "scenario-tag";
+      chip.textContent = t;
+      row.appendChild(chip);
+    });
+    foot.appendChild(row);
+  });
+
+  /* 底部套餐条 */
+  var stackBar = document.getElementById("stackBar");
+  var stackInfo = document.getElementById("stackInfo");
+  var stackGen = document.getElementById("stackGen");
+  function updateStackBar(totalMb) {
+    if (!stackBar) return;
+    var n = selectedSlugs.size;
+    stackBar.classList.toggle("show", n > 0);
+    document.body.classList.toggle("stack-open", n > 0);
+    if (stackInfo && n > 0) {
+      var tpl = tr("stack_info") || "<strong>{n}</strong> selected · ~<strong>{mb} MiB</strong> idle";
+      stackInfo.innerHTML = tpl.replace("{n}", n).replace("{mb}", Math.round(totalMb || 0));
+    }
+  }
+  if (stackGen) {
+    stackGen.addEventListener("click", function () {
+      var exp = document.getElementById("ramExport");
+      if (exp) exp.click();
+    });
+  }
+
+  /* Hero 胶囊搜索：同步到目录搜索并滚动定位 */
+  var heroSearch = document.getElementById("heroSearch");
+  var heroSearchForm = document.getElementById("heroSearchForm");
+  if (heroSearch && searchInput) {
+    heroSearch.addEventListener("input", function () {
+      searchInput.value = heroSearch.value;
+      searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  }
+  if (heroSearchForm) {
+    heroSearchForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var picks = document.getElementById("picks");
+      if (picks) picks.scrollIntoView({ behavior: "smooth" });
+    });
+  }
+  if (heroSearch) {
+    var applyHeroPh = function () { heroSearch.placeholder = tr("hero_search_ph") || heroSearch.placeholder; };
+    applyHeroPh();
+    var langSel2 = document.getElementById("langSelect");
+    if (langSel2) langSel2.addEventListener("change", applyHeroPh);
+  }
+
+  updateRamTelemetry();
+
+  /* 粒子首屏（Canvas 2D 手写，零依赖） */
+  (function initParticles() {
+    var canvas = document.getElementById("heroParticles");
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext("2d");
+    var hero = canvas.parentElement;
+    var pauseBtn = document.getElementById("particlePause");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var isTouch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    var W = 0, H = 0, pts = [], raf = null, running = false, userPaused = false, inView = true;
+    var mouse = { x: -9999, y: -9999 };
+
+    function colors() {
+      var dark = document.documentElement.getAttribute("data-theme") === "dark";
+      return dark ? ["255,255,255", "252,163,17"] : ["73,80,87", "138,90,0"];
+    }
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      W = hero.clientWidth; H = hero.clientHeight;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var area = W * H;
+      var count = Math.round(area / 18000);
+      count = Math.max(30, Math.min(110, count));
+      if (W < 720) count = Math.round(count / 2);
+      pts = [];
+      for (var i = 0; i < count; i++) {
+        pts.push({
+          x: Math.random() * W, y: Math.random() * H,
+          r: Math.random() < 0.1 ? 2.5 + Math.random() * 0.5 : 0.8 + Math.random() * 1.4,
+          vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3,
+          ph: Math.random() * Math.PI * 2, gold: Math.random() < 0.25
+        });
+      }
+    }
+    function draw(t) {
+      var cols = colors();
+      ctx.clearRect(0, 0, W, H);
+      pts.forEach(function (p) {
+        p.x += p.vx + Math.sin(t / 2400 + p.ph) * 0.08;
+        p.y += p.vy + Math.cos(t / 2800 + p.ph) * 0.08;
+        if (!isTouch) {
+          var dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+          if (d2 < 120 * 120 && d2 > 0.01) {
+            var d = Math.sqrt(d2), f = (120 - d) / 120 * 0.6;
+            p.x += (dx / d) * f; p.y += (dy / d) * f;
+          }
+        }
+        if (p.x < -4) p.x = W + 4; if (p.x > W + 4) p.x = -4;
+        if (p.y < -4) p.y = H + 4; if (p.y > H + 4) p.y = -4;
+        var a = 0.25 + 0.5 * (0.5 + 0.5 * Math.sin(t / 1600 + p.ph));
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(" + (p.gold ? cols[1] : cols[0]) + "," + a.toFixed(3) + ")";
+        ctx.fill();
+      });
+    }
+    function loop(t) { draw(t); raf = requestAnimationFrame(loop); }
+    function start() { if (!running && !reduce && !userPaused && inView) { running = true; raf = requestAnimationFrame(loop); } }
+    function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = null; }
+
+    resize();
+    if (reduce) { draw(0); }
+    else { start(); }
+
+    window.addEventListener("resize", function () { resize(); if (reduce || userPaused) draw(0); });
+    hero.addEventListener("mousemove", function (e) {
+      var r = hero.getBoundingClientRect();
+      mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+    });
+    hero.addEventListener("mouseleave", function () { mouse.x = -9999; mouse.y = -9999; });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        inView = es[0].isIntersecting;
+        if (inView) start(); else stop();
+      }, { threshold: 0.02 }).observe(hero);
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stop(); else start();
+    });
+    new MutationObserver(function () { if (reduce || userPaused) draw(0); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+    if (pauseBtn) {
+      if (reduce) pauseBtn.style.display = "none";
+      pauseBtn.addEventListener("click", function () {
+        userPaused = !userPaused;
+        pauseBtn.setAttribute("aria-pressed", userPaused ? "true" : "false");
+        pauseBtn.textContent = userPaused ? (tr("fx_resume") || "Resume motion") : (tr("fx_pause") || "Pause motion");
+        if (userPaused) stop(); else start();
+      });
+    }
+  })();
+
 })();
