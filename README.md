@@ -52,4 +52,3 @@ Or just open `index.html` in a browser.
 - Each tool keeps its own upstream license and documentation —
   always check upstream docs before deploying, back up before
   changes, and test your restores.
-- Contact: maxkim19931209@gmail.com
