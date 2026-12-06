@@ -1,13 +1,13 @@
 /* Self-Hosted Hub Service Worker：静态站点离线缓存（含主题集群内页） */
-var VERSION = "hub-v26";
+var VERSION = "hub-v28";
 var CORE = [
   "./",
   "./index.html",
-  "./styles.css?v=26",
-  "./app.js?v=20",
-  "./motion.js?v=1",
+  "./styles.css?v=28",
+  "./app.js?v=21",
+  "./motion.js?v=2",
   "./analytics.js?v=23",
-  "./guide.js?v=20",
+  "./guide.js?v=21",
   "./manifest.webmanifest",
   "./assets/bg-desktop-night.webp",
   "./assets/bg-desktop-day.webp",
@@ -16,13 +16,7 @@ var CORE = [
   "./hero-pixel.png",
   "./icon-192.png",
   "./icon-512.png",
-  "./icon-maskable-512.png",
-  "./slide-1.png",
-  "./slide-2.png",
-  "./slide-3.png",
-  "./slide-4.png",
-  "./slide-5.png",
-  "./slide-6.png"
+  "./icon-maskable-512.png"
 ];
 
 self.addEventListener("install", function (e) {

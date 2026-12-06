@@ -1,8 +1,8 @@
 /**
- * naspicks v26 motion layer — zero dependencies.
- * 1) skeleton preloader  2) title mask reveal  3) card stagger
+ * naspicks motion layer — zero dependencies. (v28: stronger, scroll-triggered motion)
+ * 1) skeleton preloader  2) title mask reveal  3) card stagger (per-card, on scroll)
  * 4) FLIP filter animation  5) number counters  6) magnetic buttons
- * 7) card 3D tilt + glare  8) marquee pills
+ * 7) card 3D tilt + glare  8) marquee pills  8b) hero parallax + card shadow lift
  * Plus FOLIOWALL-style 3 views for the tool grid: Grid / Corridor / Sphere.
  * Everything respects prefers-reduced-motion.
  */
@@ -58,7 +58,7 @@
           if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
           var outer = document.createElement("span"); outer.className = "split-line";
           var inner = document.createElement("span"); inner.textContent = part;
-          inner.style.transitionDelay = (idx++ * 55) + "ms";
+          inner.style.transitionDelay = Math.min(idx++ * 80, 480) + "ms";
           outer.appendChild(inner); frag.appendChild(outer);
         });
         el.replaceChild(frag, node);
@@ -83,24 +83,29 @@
     }
   })();
 
-  /* ---------- 3. Card stagger entrance (grid mode) ---------- */
+  /* ---------- 3. Card stagger entrance (grid mode, per-card on scroll) ---------- */
   (function stagger() {
     if (!cardsBox || reduce) return;
     var cards = allCards();
     cards.forEach(function (c) { c.classList.add("stagger"); });
-    function show() {
-      visibleCards().forEach(function (c, i) {
-        c.style.transitionDelay = Math.min(i, 11) * 65 + "ms";
-        c.classList.add("in");
-      });
+    function showCard(c) {
+      // cascade by column position so a row ripples left → right
+      var idx = cards.indexOf(c);
+      c.style.transitionDelay = (idx % 3) * 110 + "ms";
+      c.classList.add("in");
+      setTimeout(function () { c.style.transitionDelay = ""; }, 1600);
     }
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (es) {
-        if (es[0].isIntersecting) { show(); io.disconnect(); }
-      }, { threshold: 0.05 });
-      io.observe(cardsBox);
-    } else { show(); }
-    setTimeout(function () { cards.forEach(function (c) { c.classList.add("in"); }); }, 4000); // safety
+        es.forEach(function (e) {
+          if (e.isIntersecting) { showCard(e.target); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+      cards.forEach(function (c) { io.observe(c); });
+    } else {
+      cards.forEach(showCard);
+    }
+    setTimeout(function () { cards.forEach(function (c) { c.classList.add("in"); }); }, 5000); // safety
   })();
 
   /* ---------- 4. FLIP filter animation (grid) / relayout (3D) ---------- */
@@ -110,7 +115,7 @@
     visibleCards().forEach(function (c) { lastRects.set(c, c.getBoundingClientRect()); });
   }
   function flip() {
-    if (mode !== "grid") { layout3D(); return; }
+    if (mode !== "grid") { armViewAnim(); layout3D(); return; }
     if (reduce) { recordRects(); return; }
     visibleCards().forEach(function (c) {
       var now = c.getBoundingClientRect();
@@ -159,7 +164,7 @@
       if (!isFinite(target) || target === 0) return;
       var decimals = (m[0].split(".")[1] || "").length;
       var prefix = raw.slice(0, m.index), suffix = raw.slice(m.index + m[0].length);
-      var t0 = null, dur = 1100;
+      var t0 = null, dur = 1600;
       function step(t) {
         if (!t0) t0 = t;
         var p = Math.min(1, (t - t0) / dur);
@@ -231,6 +236,65 @@
     pills.classList.add("marquee");
   })();
 
+  /* ---------- 8b. Hero parallax + card shadow lift + theme button feedback ---------- */
+  (function scrollFx() {
+    var hero = document.querySelector(".hero");
+    var heroBg = document.querySelector(".hero-bg");
+    var heroCanvas = document.getElementById("heroParticles");
+    var themeBtn = document.getElementById("themeBtn");
+
+    if (themeBtn && !reduce) {
+      var animTimer = null;
+      themeBtn.addEventListener("click", function () {
+        themeBtn.classList.remove("theme-anim");
+        void themeBtn.offsetWidth; // restart animation
+        themeBtn.classList.add("theme-anim");
+        clearTimeout(animTimer);
+        animTimer = setTimeout(function () { themeBtn.classList.remove("theme-anim"); }, 750);
+      });
+    }
+
+    if (reduce) return;
+    var ticking = false;
+    function apply() {
+      ticking = false;
+      var y = window.scrollY || window.pageYOffset || 0;
+      var vh = window.innerHeight || 1;
+      // hero background drifts slower than the page (max 70px, matches the -72px inset slack)
+      if (hero && heroBg) {
+        var heroH = hero.offsetHeight || vh;
+        if (y < heroH + 80) {
+          var ty = Math.min(70, y * 0.28);
+          var tf = "translate3d(0," + ty.toFixed(1) + "px,0)";
+          heroBg.style.transform = tf;
+          if (heroCanvas) heroCanvas.style.transform = tf;
+        }
+      }
+      // cards near the viewport center cast a deeper shadow ("lift" while scrolling)
+      if (cardsBox && mode === "grid") {
+        var boxRect = cardsBox.getBoundingClientRect();
+        if (boxRect.bottom > -80 && boxRect.top < vh + 80) {
+          var center = vh / 2;
+          visibleCards().forEach(function (c) {
+            var r = c.getBoundingClientRect();
+            if (r.bottom < -40 || r.top > vh + 40) return;
+            var dist = Math.abs((r.top + r.height / 2) - center);
+            var p = 1 - Math.min(1, dist / (vh * 0.78));
+            c.style.setProperty("--card-shadow-y", (14 + p * 12).toFixed(1) + "px");
+            c.style.setProperty("--card-shadow-blur", (36 + p * 24).toFixed(1) + "px");
+            c.style.setProperty("--card-shadow-a", (0.12 + p * 0.11).toFixed(3));
+          });
+        }
+      }
+    }
+    function onScroll() {
+      if (!ticking) { ticking = true; requestAnimationFrame(apply); }
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    apply();
+  })();
+
   /* ---------- 9. Three views: Grid / Corridor / Sphere ---------- */
   var pos = 0;            // corridor float index
   var rotX = -12, rotY = 0; // sphere rotation (deg)
@@ -247,6 +311,18 @@
       c.style.transform = ""; c.style.opacity = ""; c.style.zIndex = ""; c.style.filter = "";
     });
   }
+  var viewAnimTimer = null;
+  function armViewAnim() {
+    if (!cardsBox || reduce) return;
+    cardsBox.classList.add("view-anim");
+    clearTimeout(viewAnimTimer);
+    viewAnimTimer = setTimeout(function () { cardsBox.classList.remove("view-anim"); }, 850);
+  }
+  function disarmViewAnim() {
+    if (!cardsBox) return;
+    clearTimeout(viewAnimTimer);
+    cardsBox.classList.remove("view-anim");
+  }
   function enter3D(next) {
     mode = next;
     if (cardsBox) {
@@ -258,6 +334,7 @@
     if (specWrap) specWrap.classList.remove("show");
     if (viewHint) viewHint.hidden = false;
     setPressed(next);
+    armViewAnim();
     layout3D();
     startSpin();
   }
@@ -265,6 +342,7 @@
     mode = "grid";
     if (cardsBox) cardsBox.classList.remove("view-3d", "view-corridor", "view-sphere");
     if (viewHint) viewHint.hidden = true;
+    armViewAnim();
     clearCardTransforms();
     stopSpin();
     if (activeBtn) setPressed(activeBtn);
@@ -339,6 +417,7 @@
     var dragging = false, startX = 0, startY = 0, startPos = 0, startRotY = 0, startRotX = 0, moved = 0, lastDragEnd = 0;
     cardsBox.addEventListener("pointerdown", function (e) {
       if (mode === "grid") return;
+      disarmViewAnim(); // transitions off while dragging so cards track the finger
       dragging = true; moved = 0;
       startX = e.clientX; startY = e.clientY;
       startPos = pos; startRotY = rotY; startRotX = rotX;

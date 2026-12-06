@@ -85,7 +85,7 @@
 <link rel="preload" as="image" href="assets/bg-desktop-day.webp" media="(min-width: 721px)">
 <link rel="preload" as="image" href="assets/bg-mobile-night.webp" media="(max-width: 720px)">
 <link rel="preload" as="image" href="assets/bg-mobile-day.webp" media="(max-width: 720px)">
-<link rel="stylesheet" href="styles.css?v=26">
+<link rel="stylesheet" href="styles.css?v=28">
 <noscript><style>.skeleton{display:none}.reveal,.card.stagger{opacity:1;transform:none}</style></noscript>
 <script>try{var t=localStorage.getItem("hub-theme");document.documentElement.setAttribute("data-theme",t?t:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));}catch(e){document.documentElement.setAttribute("data-theme","light");}</script>
 <script src="analytics.js?v=23" defer></script>
@@ -164,7 +164,7 @@
           <h1><span data-i18n="h_t1">Low-memory self-hosted tools,</span> <em data-i18n="h_t2">measured on real hardware.</em></h1>
           <p class="hero-lead" data-i18n="h_lead">A short, tested list for home servers and everyday utilities — not a directory of everything. Every pick is chosen for low idle use, a clear job, and one honest pitfall, so you can run more on modest hardware without babysitting it.</p>
           <form class="hero-search" id="heroSearchForm" role="search">
-            <input id="heroSearch" type="search" autocomplete="off" data-i18n-ph="hero_search_ph" placeholder="Describe what you need — e.g. photo backup, passwords, RSS…" aria-label="Search tools">
+            <input id="heroSearch" type="search" autocomplete="off" data-i18n-ph="hero_search_ph" placeholder="What do you need? Photos, passwords, RSS…" aria-label="Search tools">
             <button class="btn btn-primary" type="submit" data-i18n="hero_search_btn">Search</button>
           </form>
 
@@ -222,7 +222,12 @@
                   <div class="slide-stage">
                     <span class="slide-tag">STACK 01</span>
                     <span class="slide-ram">N100 · 4–8 GB</span>
-                    <img src="slide-1.png" alt="Pixel art NAS home server rack with tiled roof" width="480" height="360">
+                    <svg class="slide-art" viewBox="0 0 200 150" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" role="img" aria-label="Line drawing of a small home server rack">
+                      <rect x="55" y="18" width="90" height="114" rx="6"/>
+                      <line x1="55" y1="46" x2="145" y2="46"/><line x1="55" y1="74" x2="145" y2="74"/><line x1="55" y1="102" x2="145" y2="102"/>
+                      <circle cx="68" cy="32" r="3" fill="currentColor" stroke="none"/><circle cx="68" cy="60" r="3" fill="currentColor" stroke="none"/><circle cx="68" cy="88" r="3" fill="currentColor" stroke="none"/><circle cx="68" cy="116" r="3" fill="currentColor" stroke="none"/>
+                      <line x1="82" y1="32" x2="132" y2="32" opacity=".45"/><line x1="82" y1="60" x2="132" y2="60" opacity=".45"/><line x1="82" y1="88" x2="132" y2="88" opacity=".45"/><line x1="82" y1="116" x2="132" y2="116" opacity=".45"/>
+                    </svg>
                   </div>
                   <figcaption>
                     <strong data-i18n="sl1_t">One NAS, nine services</strong>
@@ -234,7 +239,14 @@
                   <div class="slide-stage">
                     <span class="slide-tag">VAULT 02</span>
                     <span class="slide-ram">~7 MB IDLE</span>
-                    <img src="slide-2.png" alt="Pixel art golden password vault door" width="480" height="360" loading="lazy">
+                    <svg class="slide-art" viewBox="0 0 200 150" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" role="img" aria-label="Line drawing of a round vault door">
+                      <circle cx="100" cy="75" r="54"/><circle cx="100" cy="75" r="38" opacity=".55"/>
+                      <circle cx="100" cy="75" r="9"/>
+                      <line x1="100" y1="37" x2="100" y2="66"/><line x1="100" y1="84" x2="100" y2="113"/>
+                      <line x1="62" y1="75" x2="91" y2="75"/><line x1="109" y1="75" x2="138" y2="75"/>
+                      <line x1="73" y1="48" x2="94" y2="69"/><line x1="106" y1="81" x2="127" y2="102"/>
+                      <line x1="127" y1="48" x2="106" y2="69"/><line x1="94" y1="81" x2="73" y2="102"/>
+                    </svg>
                   </div>
                   <figcaption>
                     <strong data-i18n="sl2_t">Password vault</strong>
@@ -246,7 +258,15 @@
                   <div class="slide-stage">
                     <span class="slide-tag">RESTIC 03</span>
                     <span class="slide-ram">ON SCHEDULE</span>
-                    <img src="slide-3.png" alt="Pixel art backup restore loop over storage box" width="480" height="360" loading="lazy">
+                    <svg class="slide-art" viewBox="0 0 200 150" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" role="img" aria-label="Line drawing of a backup box with a restore loop arrow">
+                      <rect x="58" y="62" width="84" height="58" rx="6"/>
+                      <line x1="58" y1="84" x2="142" y2="84" opacity=".55"/>
+                      <path d="M100 62 V40"/>
+                      <path d="M64 52 A42 42 0 0 1 100 30" opacity=".8"/>
+                      <path d="M136 52 A42 42 0 0 0 100 30" opacity=".8"/>
+                      <polyline points="92,22 100,32 108,22"/>
+                      <circle cx="100" cy="102" r="4" fill="currentColor" stroke="none"/>
+                    </svg>
                   </div>
                   <figcaption>
                     <strong data-i18n="sl3_t">Backup &amp; restore</strong>
@@ -258,7 +278,11 @@
                   <div class="slide-stage">
                     <span class="slide-tag">SMART 04</span>
                     <span class="slide-ram">66 MiB IDLE</span>
-                    <img src="slide-4.png" alt="Pixel art hard drive with heartbeat pulse line" width="480" height="360" loading="lazy">
+                    <svg class="slide-art" viewBox="0 0 200 150" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" role="img" aria-label="Line drawing of a hard drive with a health pulse line">
+                      <rect x="48" y="34" width="104" height="82" rx="8"/>
+                      <circle cx="100" cy="68" r="18" opacity=".55"/><circle cx="100" cy="68" r="4" fill="currentColor" stroke="none"/>
+                      <polyline points="58,104 84,104 92,92 104,112 112,104 142,104"/>
+                    </svg>
                   </div>
                   <figcaption>
                     <strong data-i18n="sl4_t">Drive health</strong>
@@ -270,7 +294,12 @@
                   <div class="slide-stage">
                     <span class="slide-tag">MEDIA 05</span>
                     <span class="slide-ram">33 MiB IDLE</span>
-                    <img src="slide-5.png" alt="Pixel art media folder with video filmstrip thumbnails" width="480" height="360" loading="lazy">
+                    <svg class="slide-art" viewBox="0 0 200 150" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" role="img" aria-label="Line drawing of a media folder with a filmstrip">
+                      <path d="M40 118 V46 a6 6 0 0 1 6-6 h34 l10 12 h64 a6 6 0 0 1 6 6 v60 a6 6 0 0 1-6 6 H46 a6 6 0 0 1-6-6 z"/>
+                      <rect x="66" y="72" width="68" height="34" rx="4" opacity=".7"/>
+                      <line x1="80" y1="72" x2="80" y2="106" opacity=".7"/><line x1="97" y1="72" x2="97" y2="106" opacity=".7"/><line x1="114" y1="72" x2="114" y2="106" opacity=".7"/>
+                      <circle cx="73" cy="80" r="1.8" fill="currentColor" stroke="none"/><circle cx="73" cy="98" r="1.8" fill="currentColor" stroke="none"/><circle cx="127" cy="80" r="1.8" fill="currentColor" stroke="none"/><circle cx="127" cy="98" r="1.8" fill="currentColor" stroke="none"/>
+                    </svg>
                   </div>
                   <figcaption>
                     <strong data-i18n="sl5_t">Files &amp; media</strong>
@@ -282,7 +311,13 @@
                   <div class="slide-stage">
                     <span class="slide-tag">LIBRARY 06</span>
                     <span class="slide-ram">25–246 MiB</span>
-                    <img src="slide-6.png" alt="Pixel art open book and musical note" width="480" height="360" loading="lazy">
+                    <svg class="slide-art" viewBox="0 0 200 150" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" role="img" aria-label="Line drawing of an open book and a music note">
+                      <path d="M100 44 C84 34 62 32 46 38 V112 C62 106 84 108 100 118 C116 108 138 106 154 112 V38 C138 32 116 34 100 44 Z"/>
+                      <line x1="100" y1="44" x2="100" y2="118" opacity=".55"/>
+                      <line x1="58" y1="56" x2="88" y2="52" opacity=".45"/><line x1="58" y1="70" x2="88" y2="66" opacity=".45"/>
+                      <line x1="112" y1="52" x2="142" y2="56" opacity=".45"/><line x1="112" y1="66" x2="142" y2="70" opacity=".45"/>
+                      <path d="M128 96 V78" opacity=".9"/><ellipse cx="122" cy="98" rx="6" ry="4.5" opacity=".9"/>
+                    </svg>
                   </div>
                   <figcaption>
                     <strong data-i18n="sl6_t">Music &amp; books</strong>
@@ -1371,8 +1406,8 @@
 </button>
 <div class="px-toast" id="pxToast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20" defer></script>
-<script src="motion.js?v=1" defer></script>
+<script src="app.js?v=21" defer></script>
+<script src="motion.js?v=2" defer></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>

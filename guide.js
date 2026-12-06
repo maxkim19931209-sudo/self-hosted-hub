@@ -36,8 +36,17 @@
   try { saved = localStorage.getItem("hub-theme"); } catch (e) {}
   setTheme(saved ? saved === "dark" : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches));
   if (themeBtn) {
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var animTimer = null;
     themeBtn.addEventListener("click", function () {
       setTheme(root.getAttribute("data-theme") !== "dark");
+      if (!reduceMotion) {
+        themeBtn.classList.remove("theme-anim");
+        void themeBtn.offsetWidth; // restart animation
+        themeBtn.classList.add("theme-anim");
+        clearTimeout(animTimer);
+        animTimer = setTimeout(function () { themeBtn.classList.remove("theme-anim"); }, 750);
+      }
     });
   }
 
