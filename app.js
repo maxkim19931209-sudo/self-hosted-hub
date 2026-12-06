@@ -21,6 +21,7 @@
   var I18N = {
     en: {
       aria_lang: "Language",
+      view_corridor: "Corridor", view_sphere: "Sphere", view_hint: "Drag to browse — the front card stays clickable",
       aria_filter: "Filter picks",
       search_ph: "Search tools, tags, replaces...",
       dyn_result: "Showing {s} of {t} picks",
@@ -129,6 +130,7 @@
       ft_b1: "Self-Hosted & Utility Tools Hub：是精选清单，不是大目录。", ft_b2: "已在 N100 级别硬件上实测，4–8 GB 内存",
       modal_copy: "复制代码", modal_dl: "下载文件", modal_close: "关闭",
       aria_lang: "语言", aria_filter: "筛选精选", dyn_result: "显示 {s} / {t} 条精选", dyn_done: "已下载 ✓",
+      view_corridor: "走廊", view_sphere: "球体", view_hint: "拖动浏览 — 最前面的卡片可以点击",
       toast_copied: "已复制到剪贴板 ✓", toast_link_copied: "分享链接已复制 ✓", toast_downloaded: "文件已开始下载 ✓",
       compose_empty: "# 请先在上方至少勾选一个 Docker 容器工具卡片。\n# （rtk 为按需运行的宿主 CLI，不需要容器配置。）",
       meta_title: "Self-Hosted & Utility Tools Hub：适合低功耗家庭服务器的轻量精选"
@@ -190,6 +192,7 @@
       ft_b1: "Self-Hosted & Utility Tools Hub: una lista curada, no un directorio.", ft_b2: "Probado en hardware de clase N100 · 4–8 GB de RAM",
       modal_copy: "Copiar", modal_dl: "Descargar", modal_close: "Cerrar",
       aria_lang: "Idioma", aria_filter: "Filtrar la selección", dyn_result: "Mostrando {s} de {t} selecciones", dyn_done: "Descargado ✓",
+      view_corridor: "Pasillo", view_sphere: "Esfera", view_hint: "Arrastra para explorar — la tarjeta frontal sigue siendo clicable",
       toast_copied: "Copiado al portapapeles ✓", toast_link_copied: "Enlace copiado ✓", toast_downloaded: "Archivo descargado ✓",
       meta_title: "Self-Hosted & Utility Tools Hub — Selecciones ligeras para servidores domésticos de bajo consumo"
     },
@@ -249,6 +252,7 @@
       ft_b1: "Self-Hosted & Utility Tools Hub — uma lista curada, não um diretório.", ft_b2: "Testado em hardware da classe N100 · 4–8 GB de RAM",
       modal_copy: "Copiar", modal_dl: "Baixar", modal_close: "Fechar",
       aria_lang: "Idioma", aria_filter: "Filtrar a seleção", dyn_result: "Mostrando {s} de {t} escolhas", dyn_done: "Baixado ✓",
+      view_corridor: "Corredor", view_sphere: "Esfera", view_hint: "Arraste para explorar — o cartão da frente continua clicável",
       toast_copied: "Copiado ✓", toast_link_copied: "Link copiado ✓", toast_downloaded: "Arquivo baixado ✓",
       meta_title: "Self-Hosted & Utility Tools Hub — Escolhas leves para servidores domésticos de baixo consumo"
     },
@@ -308,6 +312,7 @@
       ft_b1: "Self-Hosted & Utility Tools Hub — eine kuratierte Liste, kein Verzeichnis.", ft_b2: "Getestet auf Hardware der N100-Klasse · 4–8 GB RAM",
       modal_copy: "Kopieren", modal_dl: "Download", modal_close: "Schließen",
       aria_lang: "Sprache", aria_filter: "Auswahl filtern", dyn_result: "{s} von {t} Einträgen werden angezeigt", dyn_done: "Heruntergeladen ✓",
+      view_corridor: "Korridor", view_sphere: "Kugel", view_hint: "Ziehen zum Stöbern — die vordere Karte bleibt klickbar",
       toast_copied: "Kopiert ✓", toast_link_copied: "Link kopiert ✓", toast_downloaded: "Heruntergeladen ✓",
       meta_title: "Self-Hosted & Utility Tools Hub — Leichte Auswahl für stromsparende Heimserver"
     },
@@ -367,6 +372,7 @@
       ft_b1: "Self-Hosted & Utility Tools Hub — ディレクトリではなく、精選リストです。", ft_b2: "N100 クラスのハードウェアで実測 · 4–8 GB RAM",
       modal_copy: "コピー", modal_dl: "ダウンロード", modal_close: "閉じる",
       aria_lang: "言語", aria_filter: "精選を絞り込む", dyn_result: "{t} 件中 {s} 件の精選を表示", dyn_done: "ダウンロード完了 ✓",
+      view_corridor: "回廊", view_sphere: "球体", view_hint: "ドラッグで閲覧 — 手前のカードはクリックできます",
       toast_copied: "クリップボードにコピーしました ✓", toast_link_copied: "共有リンクをコピーしました ✓", toast_downloaded: "ダウンロードしました ✓",
       meta_title: "Self-Hosted & Utility Tools Hub — 低消費電力ホームサーバー向けの軽量精選"
     }
@@ -487,7 +493,7 @@
       themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
     }
     if (metaThemeColor) {
-      metaThemeColor.setAttribute("content", dark ? "#120f0c" : "#f6f0e4");
+      metaThemeColor.setAttribute("content", dark ? "#070D16" : "#E9EEF2");
     }
     try { localStorage.setItem("hub-theme", dark ? "dark" : "light"); } catch (e) {}
   }
@@ -1353,7 +1359,13 @@
 
     function colors() {
       var dark = document.documentElement.getAttribute("data-theme") === "dark";
-      return dark ? ["255,255,255", "252,163,17"] : ["73,80,87", "138,90,0"];
+      return dark ? ["255,236,205", "240,180,92"] : ["90,110,130", "184,116,20"];
+    }
+    /* 灯光锥：夜版浮尘只在台灯光锥区域密（锥心约在画面 60% / 58% 处） */
+    function coneBoost(x, y) {
+      var cx = W * 0.60, cy = H * 0.58, rx = Math.max(60, W * 0.24), ry = Math.max(60, H * 0.34);
+      var d = Math.pow((x - cx) / rx, 2) + Math.pow((y - cy) / ry, 2);
+      return d < 1 ? (1 - d) : 0;
     }
     function resize() {
       var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -1366,8 +1378,11 @@
       if (W < 720) count = Math.round(count / 2);
       pts = [];
       for (var i = 0; i < count; i++) {
+        var inCone = Math.random() < 0.55;
+        var ang = Math.random() * Math.PI * 2, rr = Math.sqrt(Math.random());
         pts.push({
-          x: Math.random() * W, y: Math.random() * H,
+          x: inCone ? W * 0.60 + Math.cos(ang) * rr * W * 0.24 : Math.random() * W,
+          y: inCone ? H * 0.58 + Math.sin(ang) * rr * H * 0.34 : Math.random() * H,
           r: Math.random() < 0.1 ? 2.5 + Math.random() * 0.5 : 0.8 + Math.random() * 1.4,
           vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3,
           ph: Math.random() * Math.PI * 2, gold: Math.random() < 0.25
@@ -1389,7 +1404,9 @@
         }
         if (p.x < -4) p.x = W + 4; if (p.x > W + 4) p.x = -4;
         if (p.y < -4) p.y = H + 4; if (p.y > H + 4) p.y = -4;
-        var a = 0.25 + 0.5 * (0.5 + 0.5 * Math.sin(t / 1600 + p.ph));
+        var darkNow = document.documentElement.getAttribute("data-theme") === "dark";
+        var boost = coneBoost(p.x, p.y);
+        var a = (0.25 + 0.5 * (0.5 + 0.5 * Math.sin(t / 1600 + p.ph))) * (darkNow ? (0.22 + 0.78 * boost) : (0.55 + 0.45 * boost));
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = "rgba(" + (p.gold ? cols[1] : cols[0]) + "," + a.toFixed(3) + ")";

@@ -28,7 +28,7 @@
       if (sun) sun.style.display = dark ? "inline-block" : "none";
       themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
     }
-    if (metaThemeColor) metaThemeColor.setAttribute("content", dark ? "#120f0c" : "#f6f0e4");
+    if (metaThemeColor) metaThemeColor.setAttribute("content", dark ? "#070D16" : "#E9EEF2");
     try { localStorage.setItem("hub-theme", dark ? "dark" : "light"); } catch (e) {}
   }
 

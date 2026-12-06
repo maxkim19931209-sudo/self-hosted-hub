@@ -1,13 +1,18 @@
 /* Self-Hosted Hub Service Worker：静态站点离线缓存（含主题集群内页） */
-var VERSION = "hub-v25";
+var VERSION = "hub-v26";
 var CORE = [
   "./",
   "./index.html",
-  "./styles.css?v=25",
-  "./app.js?v=19",
+  "./styles.css?v=26",
+  "./app.js?v=20",
+  "./motion.js?v=1",
   "./analytics.js?v=23",
-  "./guide.js?v=19",
+  "./guide.js?v=20",
   "./manifest.webmanifest",
+  "./assets/bg-desktop-night.webp",
+  "./assets/bg-desktop-day.webp",
+  "./assets/bg-mobile-night.webp",
+  "./assets/bg-mobile-day.webp",
   "./hero-pixel.png",
   "./icon-192.png",
   "./icon-512.png",

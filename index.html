@@ -80,11 +80,22 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=25">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/bg-desktop-night.webp" media="(min-width: 721px)">
+<link rel="preload" as="image" href="assets/bg-desktop-day.webp" media="(min-width: 721px)">
+<link rel="preload" as="image" href="assets/bg-mobile-night.webp" media="(max-width: 720px)">
+<link rel="preload" as="image" href="assets/bg-mobile-day.webp" media="(max-width: 720px)">
+<link rel="stylesheet" href="styles.css?v=26">
+<noscript><style>.skeleton{display:none}.reveal,.card.stagger{opacity:1;transform:none}</style></noscript>
+<script>try{var t=localStorage.getItem("hub-theme");document.documentElement.setAttribute("data-theme",t?t:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));}catch(e){document.documentElement.setAttribute("data-theme","light");}</script>
 <script src="analytics.js?v=23" defer></script>
 </head>
 <body>
+
+<div class="skeleton" id="skeleton" aria-hidden="true">
+  <div class="sk-logo">naspicks</div>
+  <div class="sk-bars"><div class="sk-bar"></div><div class="sk-bar"></div><div class="sk-bar"></div></div>
+</div>
 
 <div class="read-progress" id="readProgress" aria-hidden="true"></div>
 
@@ -137,6 +148,10 @@
 <main id="top">
   <!-- 首屏 HERO：非对称编辑排印 × 活体像素 N100 卡带展柜 -->
   <div class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="bg-layer bg-day"></div>
+      <div class="bg-layer bg-night"></div>
+    </div>
     <canvas id="heroParticles" aria-hidden="true"></canvas>
     <button class="particle-pause" id="particlePause" type="button" aria-pressed="false" data-i18n="fx_pause">Pause motion</button>
     <div class="container">
@@ -329,6 +344,8 @@
           <div class="view-toggle" role="group" aria-label="Switch layout view">
             <button class="view-btn" type="button" id="viewCardsBtn" data-view="cards" aria-pressed="true" data-i18n="view_cards">Cards</button>
             <button class="view-btn" type="button" id="viewTableBtn" data-view="table" aria-pressed="false" data-i18n="view_table">Spec Table</button>
+            <button class="view-btn" type="button" id="viewCorridorBtn" data-view="corridor" aria-pressed="false" data-i18n="view_corridor">Corridor</button>
+            <button class="view-btn" type="button" id="viewSphereBtn" data-view="sphere" aria-pressed="false" data-i18n="view_sphere">Sphere</button>
           </div>
         </div>
       </div>
@@ -415,6 +432,8 @@
       </div>
 
       <!-- 12 张工具卡带卡片 -->
+      <p class="view-hint" id="viewHint" hidden data-i18n="view_hint">Drag to browse — the front card stays clickable</p>
+
       <div class="cards" id="cards">
         <!-- 1 Vaultwarden -->
         <article class="card" data-cat="backup" data-slug="vaultwarden" data-ram-mb="7" data-limit="256m" data-docker="true">
@@ -1352,7 +1371,8 @@
 </button>
 <div class="px-toast" id="pxToast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=19" defer></script>
+<script src="app.js?v=20" defer></script>
+<script src="motion.js?v=1" defer></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
