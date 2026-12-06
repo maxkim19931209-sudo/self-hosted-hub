@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://maxkim19931209-sudo.github.io/self-hosted-hub/sitemap.xml
+Sitemap: https://naspicks.com/sitemap.xml

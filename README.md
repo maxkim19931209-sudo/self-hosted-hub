@@ -1,6 +1,6 @@
 # Self-Hosted & Utility Tools Hub
 
-**Live site: https://maxkim19931209-sudo.github.io/self-hosted-hub/**
+**Live site: https://naspicks.com/**
 
 A short, tested list of lightweight self-hosted tools for low-power
 home servers (Intel N100-class, 4–8 GB RAM). Every pick includes what

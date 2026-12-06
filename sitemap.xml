@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://maxkim19931209-sudo.github.io/self-hosted-hub/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://naspicks.com/</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://maxkim19931209-sudo.github.io/self-hosted-hub/guides/n100-4gb-nas-docker-stack/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://naspicks.com/guides/n100-4gb-nas-docker-stack/</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://maxkim19931209-sudo.github.io/self-hosted-hub/guides/tailscale-only-home-server-access/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://naspicks.com/guides/tailscale-only-home-server-access/</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://maxkim19931209-sudo.github.io/self-hosted-hub/guides/restic-backrest-15-minute-restore-drill/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://naspicks.com/guides/restic-backrest-15-minute-restore-drill/</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://maxkim19931209-sudo.github.io/self-hosted-hub/guides/lightweight-self-hosted-vs-heavy-stacks/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <loc>https://naspicks.com/guides/lightweight-self-hosted-vs-heavy-stacks/</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
